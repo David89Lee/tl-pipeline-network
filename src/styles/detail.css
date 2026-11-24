@@ -1082,20 +1082,55 @@
   cursor: crosshair;
 }
 
-.chart-tooltip rect {
-  fill: rgba(3, 17, 43, 0.94);
-  stroke: rgba(75, 178, 255, 0.35);
-  stroke-width: 1;
+.chart-html-tooltip {
+  position: absolute;
+  top: 8px;
+  z-index: 5;
+  min-width: 148px;
+  padding: 7px 9px;
+  color: #e8f8ff;
+  font-size: 10px;
+  line-height: 1.45;
+  white-space: nowrap;
+  pointer-events: none;
+  border: 1px solid rgba(85, 190, 255, 0.5);
+  background: linear-gradient(180deg, rgba(3, 18, 42, 0.98), rgba(5, 24, 52, 0.98));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42), inset 0 0 14px rgba(52, 174, 255, 0.08);
+  backdrop-filter: blur(4px);
 }
 
-.chart-tooltip-title {
-  fill: #a5ddff;
+.chart-html-tooltip small {
+  display: block;
+  margin-bottom: 4px;
+  color: #8fd8ff;
   font-size: 9px;
+  letter-spacing: 0.5px;
 }
 
-.chart-tooltip-value {
-  fill: #d5edf8;
-  font-size: 8.5px;
+.chart-html-tooltip__row {
+  display: grid;
+  grid-template-columns: 7px auto auto;
+  align-items: center;
+  gap: 5px;
+  min-height: 16px;
+}
+
+.chart-html-tooltip__row i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.chart-html-tooltip__row span {
+  color: #a9c8da;
+}
+
+.chart-html-tooltip__row b {
+  margin-left: auto;
+  color: #edfaff;
+  font-family: 'Bahnschrift', 'DIN Alternate', monospace;
+  font-size: 10px;
+  font-weight: 500;
 }
 
 .chart-stat-strip,
@@ -1442,3 +1477,169 @@
   }
 }
 
+
+/* ---------- 详情页文字可读性调整 ---------- */
+.lng-dashboard .panel-heading h2 {
+  font-size: 15px;
+}
+
+.lng-dashboard .panel-heading p,
+.lng-dashboard .chart-panel__head span,
+.lng-dashboard .twin-panel__title small {
+  font-size: 10px;
+  letter-spacing: 0.7px;
+}
+
+.lng-dashboard .panel-badge,
+.lng-dashboard .risk-tag {
+  font-size: 10px;
+}
+
+.lng-dashboard .weather-location {
+  font-size: 11px;
+}
+
+.lng-dashboard .weather-card__top small {
+  font-size: 11px;
+}
+
+.lng-dashboard .environment-grid label {
+  font-size: 10.5px;
+}
+
+.lng-dashboard .environment-grid small {
+  font-size: 9.5px;
+}
+
+.lng-dashboard .sensor-table-head {
+  height: 38px;
+  font-size: 11px;
+}
+
+.lng-dashboard .sensor-row {
+  min-height: 44px;
+}
+
+.lng-dashboard .sensor-row b {
+  font-size: 12.5px;
+}
+
+.lng-dashboard .sensor-row small {
+  font-size: 10px;
+}
+
+.lng-dashboard .sensor-row > strong {
+  font-size: 13.5px;
+}
+
+.lng-dashboard .sensor-row > em {
+  font-size: 11px;
+}
+
+.lng-dashboard .sensor-footnote {
+  font-size: 10px;
+}
+
+.lng-dashboard .twin-panel__title > div > span {
+  font-size: 14px;
+}
+
+.lng-dashboard .twin-online,
+.lng-dashboard .twin-legend,
+.lng-dashboard .twin-point-card small {
+  font-size: 10px;
+}
+
+.lng-dashboard .twin-point-card strong {
+  font-size: 15px;
+}
+
+.lng-dashboard .twin-point-card b {
+  font-size: 13px;
+}
+
+.lng-dashboard .twin-point-card em {
+  font-size: 10px;
+}
+
+.lng-dashboard .chart-panel__head h3 {
+  font-size: 13.5px;
+}
+
+.lng-dashboard .chart-legend {
+  font-size: 10px;
+}
+
+.lng-dashboard .energy-current small {
+  font-size: 9.5px;
+}
+
+.lng-dashboard .chart-axis-label,
+.lng-dashboard .chart-x-label,
+.lng-dashboard .chart-threshold-label {
+  font-size: 10.5px;
+}
+
+.lng-dashboard .chart-stat-strip,
+.lng-dashboard .loss-readout {
+  flex-wrap: wrap;
+  row-gap: 2px;
+  font-size: 10.5px;
+}
+
+.lng-dashboard .chart-stat-strip b,
+.lng-dashboard .loss-readout b {
+  font-size: 11.5px;
+}
+
+.lng-dashboard .chart-html-tooltip {
+  min-width: 164px;
+  padding: 8px 10px;
+  font-size: 11px;
+}
+
+.lng-dashboard .chart-html-tooltip small {
+  font-size: 10.5px;
+}
+
+.lng-dashboard .chart-html-tooltip__row {
+  min-height: 18px;
+}
+
+.lng-dashboard .chart-html-tooltip__row b {
+  font-size: 11.5px;
+}
+
+.lng-dashboard .alert-detail-card {
+  width: 178px;
+}
+
+.lng-dashboard .alert-detail-card span,
+.lng-dashboard .alert-detail-card em {
+  font-size: 9.5px;
+}
+
+.lng-dashboard .alert-detail-card b {
+  font-size: 10.5px;
+}
+
+.lng-dashboard .lifetime-callout span,
+.lng-dashboard .lifetime-callout small {
+  font-size: 9.5px;
+}
+
+.lng-dashboard .lifetime-callout strong {
+  font-size: 10.5px;
+}
+
+.lng-dashboard .lifetime-callout b {
+  font-size: 12px;
+}
+
+.lyg-detail-bg .hot-weather-card {
+  font-size: 13px;
+}
+
+.lyg-detail-bg .panel-head h2 {
+  font-size: 15px;
+}

@@ -68,6 +68,16 @@ body {
   gap: 14px;
   color: inherit;
   text-decoration: none;
+  border-radius: 3px;
+}
+
+.brand:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.brand:focus-visible {
+  outline: 1px solid rgba(63, 225, 255, 0.75);
+  outline-offset: 4px;
 }
 
 .brand-mark {
@@ -88,10 +98,9 @@ body {
   font-size: 26px;
   font-weight: 600;
   letter-spacing: 5px;
-  background: linear-gradient(180deg, #ffffff 20%, #8fe8ff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #e3f8ff;
+  text-shadow: 0 0 12px rgba(63, 225, 255, 0.22);
+  text-rendering: geometricPrecision;
 }
 
 .brand-text p {

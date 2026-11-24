@@ -66,16 +66,18 @@ export default function TrendChart({
 
   const ticks = Array.from({ length: 5 }, (_, index) => min + ((max - min) * index) / 4)
   const activeX = xAt(hoverIndex)
-  const tooltipWidth = 126
-  const tooltipHeight = 22 + series.length * 17
-  const tooltipX = clamp(activeX + 10, PAD.left, WIDTH - PAD.right - tooltipWidth)
-  const tooltipY = PAD.top + 5
+  const tooltipLabel = xLabels[Math.round((hoverIndex / Math.max(pointCount - 1, 1)) * Math.max(xLabels.length - 1, 0))] ?? '实时采样'
+  const tooltipIsRight = activeX > WIDTH * 0.56
+  const tooltipStyle = tooltipIsRight
+    ? { right: `${((WIDTH - activeX) / WIDTH) * 100 + 2}%` }
+    : { left: `${(activeX / WIDTH) * 100 + 2}%` }
 
   return (
-    <svg
+    <>
+      <svg
       className="trend-chart"
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
-      preserveAspectRatio="none"
+      preserveAspectRatio="xMidYMid meet"
       role="img"
       aria-label="模拟监测趋势图"
     >
@@ -167,20 +169,6 @@ export default function TrendChart({
         )
       })}
 
-      {showTooltip && series[0]?.values[hoverIndex] !== undefined && (
-        <g className="chart-tooltip">
-          <rect x={tooltipX} y={tooltipY} width={tooltipWidth} height={tooltipHeight} rx="3" />
-          <text x={tooltipX + 8} y={tooltipY + 14} className="chart-tooltip-title">
-            {xLabels[Math.round((hoverIndex / Math.max(pointCount - 1, 1)) * Math.max(xLabels.length - 1, 0))] ?? '实时采样'}
-          </text>
-          {series.map((item, index) => (
-            <text key={`${item.label}-tip`} x={tooltipX + 8} y={tooltipY + 30 + index * 17} className="chart-tooltip-value">
-              <tspan fill={item.color}>●</tspan> {item.label} {item.values[hoverIndex]?.toFixed(1)}{item.unit ?? unit}
-            </text>
-          ))}
-        </g>
-      )}
-
       <rect
         className="chart-hit-area"
         x={PAD.left}
@@ -193,8 +181,20 @@ export default function TrendChart({
           setHoverIndex(Math.round(ratio * (pointCount - 1)))
         }}
       />
-    </svg>
+      </svg>
+
+      {showTooltip && series[0]?.values[hoverIndex] !== undefined && (
+        <div className={`chart-html-tooltip${tooltipIsRight ? ' is-right' : ' is-left'}`} style={tooltipStyle}>
+          <small>{tooltipLabel}</small>
+          {series.map((item) => (
+            <div className="chart-html-tooltip__row" key={`${item.label}-html-tip`}>
+              <i style={{ background: item.color }} />
+              <span>{item.label}</span>
+              <b>{item.values[hoverIndex]?.toFixed(1)}{item.unit ?? unit}</b>
+            </div>
+          ))}
+        </div>
+      )}
+    </>
   )
 }
-
-
