@@ -349,50 +349,6 @@ body {
   }
 }
 
-/* ---------- 地图区域 ---------- */
-.map-stage {
-  position: absolute;
-  inset: 76px 0 0;
-  overflow: hidden;
-}
-
-.map-stage .cesium-viewer,
-.map-stage .cesium-viewer-cesiumWidgetContainer,
-.map-stage .cesium-widget,
-.map-stage canvas {
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.map-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  background: radial-gradient(120% 90% at 50% 45%, transparent 45%, rgba(2, 8, 16, 0.6) 100%);
-  box-shadow: inset 0 0 140px rgba(0, 8, 18, 0.85);
-}
-
-.map-hint {
-  position: absolute;
-  right: 24px;
-  bottom: 22px;
-  z-index: 20;
-  padding: 8px 16px;
-  font-size: 11px;
-  letter-spacing: 1px;
-  color: #75a2b8;
-  border: 1px dashed rgba(63, 225, 255, 0.22);
-  border-radius: 3px;
-  background: rgba(4, 14, 26, 0.55);
-  pointer-events: none;
-}
-
-.cesium-widget-credits,
-.cesium-viewer-bottom {
-  display: none !important;
-}
-
 @keyframes pulse {
   0%,
   100% {
@@ -404,3 +360,4 @@ body {
     transform: scale(0.86);
   }
 }
+
