@@ -372,8 +372,8 @@ export const totalPipelineKm = pipelines.reduce((sum, p) => sum + pipelineLength
 
 /** 管网运行汇总（大屏统计信息） */
 export const overview = {
-  designCapacity: 1860,
-  runningCapacity: 1742,
+  designCapacity: 4200,
+  runningCapacity: 3650,
   stationTotal: nodes.length,
   onlineStations: nodes.length,
   lossPercent: 4.3,
@@ -396,7 +396,7 @@ export interface CompareItem {
 }
 
 export const compareItems: CompareItem[] = [
-  { key: 'flow', label: '总供汽量', unit: 't/h', design: 1860, actual: 1742, better: 'higher', precision: 0 },
+  { key: 'flow', label: '总供汽量', unit: 't/h', design: 4200, actual: 3650, better: 'higher', precision: 0 },
   { key: 'pressure', label: '主干供汽压力', unit: 'MPa', design: 1.6, actual: 1.52, better: 'higher', precision: 2 },
   { key: 'temp', label: '供汽温度', unit: '℃', design: 300, actual: 287, better: 'higher', precision: 0 },
   { key: 'return', label: '回水温度', unit: '℃', design: 90, actual: 84, better: 'higher', precision: 0 },

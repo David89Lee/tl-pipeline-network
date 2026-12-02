@@ -229,16 +229,6 @@
   clip-path: polygon(0 100%, 17% 30%, 33% 100%, 66% 100%, 82% 30%, 100% 100%);
 }
 
-.app-header--lng .brand-text h1 {
-  font-size: 20px;
-  letter-spacing: 2px;
-}
-
-.app-header--lng .brand-text p {
-  font-size: 8px;
-  letter-spacing: 1.8px;
-}
-
 .app-header--lng .brand-mark {
   background: linear-gradient(145deg, #86f4ff, #245cff);
   box-shadow: 0 0 26px rgba(77, 183, 255, 0.62);
@@ -1319,14 +1309,6 @@
     padding: 8px;
   }
 
-  .app-header--lng .brand-text h1 {
-    font-size: 17px;
-  }
-
-  .app-header--lng .brand-text p {
-    font-size: 7px;
-  }
-
   .twin-point-card {
     min-width: 0;
     left: 14px;
@@ -1384,7 +1366,7 @@
   z-index: 2;
   display: grid;
   grid-template-columns: minmax(300px, 0.92fr) minmax(340px, 1.3fr) minmax(320px, 0.98fr);
-  grid-template-rows: 126px minmax(210px, 1fr) minmax(210px, 1fr);
+  grid-template-rows: auto minmax(210px, 1fr) minmax(210px, 1fr);
   gap: 14px;
   pointer-events: none;
 }
@@ -1461,7 +1443,7 @@
     inset: 88px 10px 10px;
     grid-template-columns: minmax(260px, 0.95fr) minmax(280px, 1.15fr) minmax(280px, 1fr);
     gap: 10px;
-    grid-template-rows: 122px minmax(200px, 1fr) minmax(200px, 1fr);
+    grid-template-rows: auto minmax(200px, 1fr) minmax(200px, 1fr);
   }
 
   .hot-weather-card {
@@ -1472,7 +1454,7 @@
 @media (max-height: 760px) {
   .hot-ui-grid {
     top: 90px;
-    grid-template-rows: 118px minmax(190px, 1fr) minmax(190px, 1fr);
+    grid-template-rows: auto minmax(150px, 1fr) minmax(150px, 1fr);
     gap: 10px;
   }
 }
@@ -1642,4 +1624,1459 @@
 
 .lyg-detail-bg .panel-head h2 {
   font-size: 15px;
+}
+
+
+/* ---------- 项目差异化主题 ---------- */
+.app-header--project::after {
+  background: linear-gradient(90deg, transparent, var(--project-accent), transparent);
+}
+
+.app-header--project .header-chip {
+  color: var(--project-accent);
+  border-color: color-mix(in srgb, var(--project-accent) 52%, transparent);
+  background: color-mix(in srgb, var(--project-accent) 14%, transparent);
+  box-shadow: inset 0 0 12px color-mix(in srgb, var(--project-accent) 8%, transparent);
+}
+
+.lng-dashboard {
+  --project-accent: #7ec5ff;
+}
+
+.lng-dashboard .lng-panel {
+  border-color: color-mix(in srgb, var(--project-accent) 34%, transparent);
+}
+
+.lng-dashboard .panel-icon {
+  border-color: var(--project-accent);
+  box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--project-accent) 14%, transparent), 0 0 12px color-mix(in srgb, var(--project-accent) 62%, transparent);
+}
+
+.lng-dashboard .panel-badge {
+  color: var(--project-accent);
+  border-color: color-mix(in srgb, var(--project-accent) 42%, transparent);
+  background: color-mix(in srgb, var(--project-accent) 9%, transparent);
+}
+
+.lng-dashboard .panel-heading,
+.lng-dashboard .twin-panel__title,
+.lng-dashboard .chart-panel__head {
+  border-color: color-mix(in srgb, var(--project-accent) 22%, transparent);
+}
+
+.lng-dashboard .twin-online {
+  color: var(--project-accent);
+}
+
+.lng-dashboard .twin-online i {
+  background: var(--project-accent);
+  box-shadow: 0 0 10px var(--project-accent);
+}
+
+.hot-project-page {
+  --project-accent: #ff8a3c;
+}
+
+.hot-project-page .lyg-detail-bg .panel--steam {
+  border-color: color-mix(in srgb, var(--project-accent) 36%, transparent);
+}
+
+.hot-project-page .lyg-detail-bg .panel--steam::before,
+.hot-project-page .lyg-detail-bg .panel--steam::after {
+  border-color: var(--project-accent);
+}
+
+.hot-project-page .lyg-detail-bg .panel--steam .panel-accent {
+  background: linear-gradient(180deg, var(--project-accent), color-mix(in srgb, var(--project-accent) 60%, #6f2a14));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--project-accent) 72%, transparent);
+}
+
+.hot-project-page .ghost-btn {
+  color: color-mix(in srgb, var(--project-accent) 35%, white);
+  border-color: color-mix(in srgb, var(--project-accent) 76%, transparent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--project-accent) 24%, transparent);
+}
+
+.hot-project-name {
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--project-accent);
+  border-bottom: 1px solid color-mix(in srgb, var(--project-accent) 25%, transparent);
+}
+
+
+/* ---------- 项目化视觉语言 ---------- */
+.app-header--project .header-project strong {
+  color: color-mix(in srgb, var(--project-accent) 62%, #e9fbff);
+}
+
+.app-header--lng {
+  background:
+    radial-gradient(540px 110px at 50% -12px, color-mix(in srgb, var(--project-accent, #63dfff) 18%, transparent), transparent 72%),
+    linear-gradient(180deg, rgba(3, 13, 31, 0.985), rgba(5, 23, 48, 0.95));
+  border-bottom-color: color-mix(in srgb, var(--project-accent, #63dfff) 34%, transparent);
+}
+
+.weather-focus {
+  display: block;
+  margin-top: 5px;
+  overflow: hidden;
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: 0.35px;
+  color: color-mix(in srgb, var(--project-accent) 76%, #b9d5e5);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.twin-project-stamp {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 9px;
+  transform: translateX(-50%);
+  border: 1px solid color-mix(in srgb, var(--project-accent) 24%, transparent);
+  background: rgba(2, 13, 34, 0.68);
+  backdrop-filter: blur(7px);
+  pointer-events: none;
+}
+
+.twin-project-stamp span {
+  font-family: 'Bahnschrift', monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: var(--project-accent);
+}
+
+.twin-project-stamp strong {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: #bcd8e8;
+}
+
+/* 热网项目：工业场景卡与项目专属色彩 */
+.hot-weather-card {
+  max-width: 308px;
+  padding: 14px 15px 13px;
+  font-size: 11px;
+  line-height: 1.35;
+  border: 1px solid color-mix(in srgb, var(--project-accent) 30%, transparent);
+  border-left: 2px solid var(--project-accent);
+  border-radius: 8px;
+  background:
+    linear-gradient(125deg, color-mix(in srgb, var(--project-accent) 13%, transparent), transparent 48%),
+    linear-gradient(180deg, rgba(4, 15, 27, 0.9), rgba(2, 10, 20, 0.82));
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+}
+
+.hot-weather-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hot-project-code {
+  flex: 0 0 auto;
+  padding: 3px 6px;
+  font-family: 'Bahnschrift', 'DIN Alternate', monospace;
+  font-size: 8px;
+  letter-spacing: 0.9px;
+  color: var(--project-accent);
+  border: 1px solid color-mix(in srgb, var(--project-accent) 34%, transparent);
+  background: color-mix(in srgb, var(--project-accent) 8%, transparent);
+}
+
+.hot-project-focus {
+  overflow: hidden;
+  font-size: 8.5px;
+  letter-spacing: 0.15px;
+  color: #7fa4b8;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hot-project-name {
+  display: block;
+  margin: 9px 0 8px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.55px;
+  color: #ecfbff;
+  border: 0;
+}
+
+.hot-weather-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.hot-weather-grid > div {
+  min-width: 0;
+  padding: 6px 7px;
+  border: 1px solid rgba(112, 167, 195, 0.1);
+  background: rgba(9, 29, 45, 0.55);
+}
+
+.hot-weather-grid > div:first-child {
+  grid-column: 1 / -1;
+}
+
+.hot-weather-grid span,
+.hot-weather-grid b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hot-weather-grid span {
+  font-size: 8px;
+  letter-spacing: 0.4px;
+  color: #7197ac;
+}
+
+.hot-weather-grid b {
+  margin-top: 3px;
+  font-family: 'Bahnschrift', 'PingFang SC', sans-serif;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #ccecf8;
+}
+
+.hot-project-page .hot-slot > .panel {
+  border-radius: 7px;
+  border-color: color-mix(in srgb, var(--project-accent) 28%, transparent);
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--project-accent) 5%, transparent), transparent 48%),
+    linear-gradient(180deg, rgba(7, 21, 36, 0.94), rgba(3, 11, 22, 0.9));
+}
+
+.hot-project-page .hot-slot > .panel::before,
+.hot-project-page .hot-slot > .panel::after {
+  border-color: var(--project-accent);
+}
+
+.project-theme--shenghong-steam .detail-bg-iframe {
+  filter: saturate(0.86) sepia(0.14) hue-rotate(-10deg) brightness(0.9);
+}
+
+.project-theme--shenghong-steam .lyg-detail-bg {
+  background:
+    radial-gradient(65% 70% at 74% 42%, rgba(255, 127, 60, 0.08), transparent 70%),
+    #04080e;
+}
+
+.project-theme--shenghong-steam .hot-slot > .panel {
+  background:
+    linear-gradient(145deg, rgba(255, 142, 76, 0.075), transparent 44%),
+    linear-gradient(180deg, rgba(25, 18, 18, 0.94), rgba(6, 12, 20, 0.9));
+}
+
+.project-theme--lianyungang-steam .detail-bg-iframe {
+  filter: saturate(0.92) hue-rotate(2deg) brightness(0.9);
+}
+
+.project-theme--lianyungang-steam .lyg-detail-bg {
+  background:
+    radial-gradient(65% 70% at 28% 42%, rgba(61, 194, 255, 0.08), transparent 70%),
+    #030a13;
+}
+
+.project-theme--lianyungang-steam .hot-slot > .panel {
+  background:
+    linear-gradient(145deg, rgba(77, 201, 255, 0.065), transparent 46%),
+    linear-gradient(180deg, rgba(6, 24, 38, 0.94), rgba(3, 12, 23, 0.91));
+}
+
+/* 冷网项目：同一数据骨架，不同场景气质 */
+.lng-dashboard.project-theme--tangshan-lng {
+  background:
+    radial-gradient(62% 56% at 48% 34%, rgba(26, 128, 205, 0.2), transparent 72%),
+    radial-gradient(38% 46% at 88% 8%, rgba(52, 184, 255, 0.13), transparent 70%),
+    linear-gradient(145deg, #020b18 0%, #04182c 48%, #020914 100%);
+}
+
+.lng-dashboard.project-theme--tangshan-lng .lng-panel {
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(6, 34, 65, 0.93), rgba(3, 18, 38, 0.9)),
+    repeating-linear-gradient(135deg, transparent 0 7px, rgba(101, 224, 255, 0.025) 7px 8px);
+}
+
+.lng-dashboard.project-theme--zhoushan-lng {
+  background:
+    radial-gradient(60% 58% at 44% 34%, rgba(25, 154, 143, 0.18), transparent 72%),
+    radial-gradient(40% 48% at 90% 6%, rgba(68, 225, 191, 0.1), transparent 70%),
+    linear-gradient(145deg, #020d18 0%, #041a25 48%, #020a13 100%);
+}
+
+.lng-dashboard.project-theme--zhoushan-lng .lng-panel {
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(5, 35, 54, 0.93), rgba(3, 18, 31, 0.9)),
+    radial-gradient(80% 60% at 92% 0%, rgba(53, 224, 187, 0.045), transparent 66%);
+}
+
+.lng-dashboard.project-theme--longkou-lng {
+  background:
+    radial-gradient(62% 56% at 48% 34%, rgba(76, 91, 205, 0.2), transparent 72%),
+    radial-gradient(40% 50% at 88% 8%, rgba(125, 102, 255, 0.14), transparent 70%),
+    linear-gradient(145deg, #030718 0%, #0a102d 46%, #020719 100%);
+}
+
+.lng-dashboard.project-theme--longkou-lng .lng-panel {
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(15, 25, 70, 0.92), rgba(5, 12, 39, 0.9)),
+    repeating-linear-gradient(135deg, transparent 0 7px, rgba(159, 140, 255, 0.026) 7px 8px);
+}
+
+.lng-dashboard .weather-card,
+.lng-dashboard .twin-viewport {
+  border-color: color-mix(in srgb, var(--project-accent) 30%, transparent);
+}
+
+.lng-dashboard .chart-panel::before,
+.lng-dashboard .sensor-panel::before,
+.lng-dashboard .twin-panel::before {
+  border-color: var(--project-accent);
+}
+
+.project-theme--tangshan-lng .twin-scene img {
+  filter: saturate(0.88) contrast(1.04) brightness(0.94);
+}
+
+.project-theme--tangshan-lng .twin-shade {
+  background:
+    linear-gradient(180deg, rgba(4, 27, 58, 0.22), transparent 30%, transparent 66%, rgba(1, 8, 27, 0.82)),
+    radial-gradient(80% 75% at 25% 28%, rgba(37, 155, 255, 0.18), transparent 62%),
+    radial-gradient(80% 60% at 50% 48%, transparent 55%, rgba(1, 6, 22, 0.3));
+}
+
+.project-theme--zhoushan-lng .twin-scene img {
+  filter: saturate(0.82) contrast(1.05) brightness(0.9);
+}
+
+.project-theme--zhoushan-lng .twin-shade {
+  background:
+    linear-gradient(180deg, rgba(3, 39, 52, 0.24), transparent 30%, transparent 66%, rgba(1, 12, 24, 0.84)),
+    radial-gradient(80% 75% at 30% 26%, rgba(39, 216, 179, 0.17), transparent 62%),
+    radial-gradient(80% 60% at 50% 48%, transparent 55%, rgba(1, 10, 21, 0.31));
+}
+
+.project-theme--longkou-lng .twin-scene img {
+  filter: saturate(0.94) contrast(1.03) brightness(0.94);
+}
+
+.project-theme--longkou-lng .twin-shade {
+  background:
+    linear-gradient(180deg, rgba(9, 10, 48, 0.24), transparent 30%, transparent 66%, rgba(2, 4, 25, 0.84)),
+    radial-gradient(80% 75% at 28% 28%, rgba(126, 103, 255, 0.17), transparent 62%),
+    radial-gradient(80% 60% at 50% 48%, transparent 55%, rgba(1, 5, 24, 0.31));
+}
+
+/* ---------- 虚拟项目差异化信息架构 ---------- */
+/* 唐山：资产优先。顶部横向传感器带 + 大场景 + 右侧趋势轨 + 底部异常带。 */
+.lng-dashboard.layout--asset-first .lng-dashboard__body {
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 21vw, 390px);
+  grid-template-rows: 208px minmax(220px, 1fr) 200px;
+}
+
+.lng-dashboard.layout--asset-first .sensor-panel {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: 258px minmax(0, 1fr);
+  grid-template-rows: 34px minmax(0, 1fr) 16px;
+  column-gap: 12px;
+  padding: 9px 12px 7px;
+}
+
+.lng-dashboard.layout--asset-first .sensor-panel .panel-heading {
+  grid-column: 1 / -1;
+  grid-row: 1;
+}
+
+.lng-dashboard.layout--asset-first .sensor-panel .weather-card {
+  grid-column: 1;
+  grid-row: 2 / 4;
+  align-self: stretch;
+  margin-top: 6px;
+  padding: 8px 10px;
+}
+
+.lng-dashboard.layout--asset-first .sensor-panel .weather-symbol span {
+  font-size: 29px;
+}
+
+.lng-dashboard.layout--asset-first .sensor-panel .environment-grid {
+  margin-top: 6px;
+}
+
+.lng-dashboard.layout--asset-first .sensor-panel .environment-grid > div {
+  padding: 5px 6px;
+}
+
+.lng-dashboard.layout--asset-first .sensor-table-wrap {
+  grid-column: 2;
+  grid-row: 2;
+  margin-top: 6px;
+}
+
+.lng-dashboard.layout--asset-first .sensor-panel .sensor-footnote {
+  grid-column: 2;
+  grid-row: 3;
+  padding-top: 2px;
+}
+
+.lng-dashboard.layout--asset-first .sensor-row {
+  min-height: 32px;
+  padding-block: 3px;
+}
+
+.lng-dashboard.layout--asset-first .twin-panel {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.lng-dashboard.layout--asset-first .side-charts {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.lng-dashboard.layout--asset-first .bottom-charts {
+  grid-column: 1 / 3;
+  grid-row: 3;
+}
+
+/* 舟山：洞察优先。宽景场景 + 左侧测点 + 中部双图 + 右侧纵向告警轨。 */
+.lng-dashboard.layout--trend-rail .lng-dashboard__body {
+  grid-template-columns: minmax(270px, 0.78fr) minmax(420px, 1.28fr) minmax(315px, 0.92fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.lng-dashboard.layout--trend-rail .twin-panel {
+  grid-column: 1 / 3;
+  grid-row: 1;
+}
+
+.lng-dashboard.layout--trend-rail .sensor-panel {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.lng-dashboard.layout--trend-rail .side-charts {
+  grid-column: 2;
+  grid-row: 2;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.lng-dashboard.layout--trend-rail .bottom-charts {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+
+/* 盛虹：两侧数据舱，中部完整保留三维生产场景。 */
+.hot-project-page.layout--balanced .hot-ui-grid {
+  grid-template-columns: minmax(300px, 360px) minmax(300px, 1fr) minmax(320px, 400px);
+  grid-template-rows: auto minmax(200px, 1fr) minmax(200px, 1fr);
+}
+
+.hot-project-page.layout--balanced .hot-weather-card {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.hot-project-page.layout--balanced .hot-back {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.hot-project-page.layout--balanced .hot-heat-loss {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.hot-project-page.layout--balanced .hot-loss-pie {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.hot-project-page.layout--balanced .hot-anomaly {
+  grid-column: 1 / 3;
+  grid-row: 3;
+}
+
+.hot-project-page.layout--balanced .hot-lifecycle {
+  grid-column: 3;
+  grid-row: 3;
+}
+
+@media (max-width: 1200px) {
+  .lng-dashboard.layout--asset-first .lng-dashboard__body {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-rows: 196px minmax(214px, 1fr) 195px;
+  }
+
+  .lng-dashboard.layout--asset-first .sensor-panel {
+    grid-template-columns: 226px minmax(0, 1fr);
+  }
+
+  .lng-dashboard.layout--trend-rail .lng-dashboard__body {
+    grid-template-columns: 280px minmax(390px, 1fr) 300px;
+  }
+
+  .hot-project-page.layout--balanced .hot-ui-grid {
+    grid-template-columns: minmax(270px, 0.9fr) minmax(220px, 1fr) minmax(290px, 0.95fr);
+  }
+}
+
+/* 舟山底部测点区采用紧凑环境条，把主要空间留给传感器列表。 */
+.lng-dashboard.layout--trend-rail .sensor-panel {
+  padding: 10px;
+}
+
+.lng-dashboard.layout--trend-rail .weather-card {
+  margin-top: 7px;
+  padding: 8px 10px;
+}
+
+.lng-dashboard.layout--trend-rail .weather-focus,
+.lng-dashboard.layout--trend-rail .weather-card__top small {
+  display: none;
+}
+
+.lng-dashboard.layout--trend-rail .weather-card__top strong {
+  margin-top: 3px;
+  font-size: 16px;
+}
+
+.lng-dashboard.layout--trend-rail .weather-symbol span {
+  font-size: 28px;
+}
+
+.lng-dashboard.layout--trend-rail .environment-grid {
+  margin-top: 6px;
+}
+
+.lng-dashboard.layout--trend-rail .environment-grid > div {
+  padding: 4px 5px;
+}
+
+.lng-dashboard.layout--trend-rail .environment-grid label {
+  font-size: 8.5px;
+}
+
+.lng-dashboard.layout--trend-rail .environment-grid strong {
+  margin-top: 2px;
+  font-size: 14px;
+}
+
+.lng-dashboard.layout--trend-rail .sensor-table-wrap {
+  margin-top: 7px;
+}
+
+.lng-dashboard.layout--trend-rail .sensor-row {
+  min-height: 32px;
+  padding-block: 3px;
+}
+
+/* 盛虹：短视口下压缩三行网格，避免底部面板被页面裁切。 */
+.hot-project-page.layout--balanced .hot-heat-loss .panel {
+  overflow: hidden;
+}
+
+.hot-project-page.layout--balanced .hot-heat-loss .panel > div:last-child {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.hot-project-page.layout--balanced .hot-heat-loss .panel > div:last-child > div {
+  min-height: 0 !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--project-accent) 62%, transparent) rgba(8, 27, 43, 0.45);
+}
+
+.hot-project-page.layout--balanced .hot-heat-loss .panel > div:last-child > div::-webkit-scrollbar {
+  width: 5px;
+}
+
+.hot-project-page.layout--balanced .hot-heat-loss .panel > div:last-child > div::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--project-accent) 58%, transparent);
+  border-radius: 999px;
+}
+
+@media (max-height: 760px) {
+  .hot-project-page.layout--balanced .hot-ui-grid {
+    grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .hot-project-page.layout--balanced .hot-weather-card {
+    padding: 8px 12px;
+    line-height: 1.35;
+  }
+
+  .hot-project-page.layout--balanced .hot-project-name {
+    margin: 5px 0 6px;
+    font-size: 13px;
+  }
+
+  .hot-project-page.layout--balanced .hot-weather-grid {
+    gap: 4px;
+  }
+
+  .hot-project-page.layout--balanced .hot-weather-grid > div {
+    padding: 3px 6px;
+  }
+
+  .hot-project-page.layout--balanced .hot-weather-grid span {
+    font-size: 7.5px;
+  }
+
+  .hot-project-page.layout--balanced .hot-weather-grid b {
+    margin-top: 1px;
+    font-size: 9.5px;
+  }
+
+}
+
+@media (max-height: 800px) {
+  .hot-project-page.layout--balanced .hot-slot > .panel {
+    padding: 12px 14px 14px;
+  }
+
+  .hot-project-page.layout--balanced .hot-slot .panel-head {
+    padding-bottom: 8px;
+  }
+
+  .hot-project-page.layout--balanced .hot-heat-loss .panel > div:last-child {
+    margin-top: 8px !important;
+  }
+}
+
+/* 紧凑数据行，让常规分辨率下尽量完整展示热损表。 */
+.hot-project-page.layout--balanced .hot-heat-loss .panel > div:last-child > div > div > div:nth-child(n + 2) {
+  padding-block: 8px !important;
+}
+/* 热网文字统一到与冷网接近的可读字号，并给标题和日期控件保留独立空间。 */
+.hot-project-page .hot-weather-card {
+  font-size: 13px;
+}
+
+.hot-project-page .hot-project-code {
+  font-size: 10px;
+}
+
+.hot-project-page .hot-project-focus {
+  font-size: 10px;
+}
+
+.hot-project-page .hot-project-name {
+  font-size: 17px;
+}
+
+.hot-project-page .hot-weather-grid {
+  gap: 7px;
+}
+
+.hot-project-page .hot-weather-grid > div {
+  padding: 7px 8px;
+}
+
+.hot-project-page .hot-weather-grid span {
+  font-size: 10px;
+}
+
+.hot-project-page .hot-weather-grid b {
+  font-size: 12.5px;
+}
+
+.hot-project-page .panel-head h2 {
+  font-size: 15px;
+}
+
+.hot-project-page .hot-panel-date {
+  flex: 0 0 154px;
+  width: 154px;
+  margin-left: auto;
+}
+
+.hot-project-page .hot-panel-date .ant-picker-input > input {
+  font-size: 11px;
+}
+
+.hot-project-page .hot-heat-loss .panel > div:last-child > div > div > div {
+  line-height: 1.35;
+}
+/* 短窗口保持三行都落在视口内，只压缩环境卡，不把正文缩回小字。 */
+@media (max-height: 760px) {
+  .hot-project-page .hot-weather-card,
+  .hot-project-page.layout--balanced .hot-weather-card {
+    padding: 8px 12px;
+    line-height: 1.25;
+  }
+
+  .hot-project-page .hot-project-name,
+  .hot-project-page.layout--balanced .hot-project-name {
+    margin: 5px 0 6px;
+    font-size: 14px;
+  }
+
+  .hot-project-page .hot-weather-grid,
+  .hot-project-page.layout--balanced .hot-weather-grid {
+    gap: 4px;
+  }
+
+  .hot-project-page .hot-weather-grid > div,
+  .hot-project-page.layout--balanced .hot-weather-grid > div {
+    padding: 3px 6px;
+  }
+
+  .hot-project-page .hot-weather-grid span,
+  .hot-project-page.layout--balanced .hot-weather-grid span {
+    font-size: 9px;
+  }
+
+  .hot-project-page .hot-weather-grid b,
+  .hot-project-page.layout--balanced .hot-weather-grid b {
+    margin-top: 1px;
+    font-size: 11px;
+  }
+}
+
+/* ---------- 蒸汽热网详情：沿用冷网三栏监控台，暖橙表达热力语义 ---------- */
+.heat-dashboard {
+  background:
+    radial-gradient(58% 54% at 48% 32%, rgba(143, 68, 24, 0.2), transparent 72%),
+    radial-gradient(38% 48% at 86% 8%, rgba(228, 102, 42, 0.12), transparent 70%),
+    linear-gradient(145deg, #08070b 0%, #10101b 46%, #07070d 100%);
+}
+
+.heat-dashboard::before {
+  background-image:
+    linear-gradient(rgba(255, 164, 92, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 164, 92, 0.045) 1px, transparent 1px);
+}
+
+.heat-dashboard .lng-panel {
+  border-color: color-mix(in srgb, var(--project-accent) 36%, transparent);
+  background:
+    linear-gradient(180deg, rgba(38, 24, 30, 0.94), rgba(12, 13, 25, 0.93)),
+    repeating-linear-gradient(135deg, transparent 0 6px, rgba(255, 164, 92, 0.018) 6px 7px);
+  box-shadow: inset 0 0 28px rgba(255, 135, 61, 0.06), 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.heat-dashboard .lng-panel::before,
+.heat-dashboard .lng-panel::after {
+  border-color: color-mix(in srgb, var(--project-accent) 78%, transparent);
+}
+
+.heat-dashboard .panel-heading h2,
+.heat-dashboard .chart-panel__head h3,
+.heat-dashboard .twin-panel__title > div > span {
+  color: #fff0e3;
+}
+
+.heat-dashboard .panel-heading h2 {
+  font-size: 16px;
+}
+
+.heat-dashboard .chart-panel__head h3 {
+  font-size: 13px;
+}
+
+.heat-dashboard .panel-heading p,
+.heat-dashboard .chart-panel__head span,
+.heat-dashboard .twin-panel__title small {
+  font-size: 11px;
+  letter-spacing: 0.45px;
+}
+
+.heat-dashboard .weather-card {
+  border-color: color-mix(in srgb, var(--project-accent) 24%, transparent);
+  background:
+    radial-gradient(90% 130% at 95% 5%, rgba(220, 107, 45, 0.25), transparent 55%),
+    linear-gradient(135deg, rgba(78, 40, 34, 0.82), rgba(17, 18, 31, 0.7));
+}
+
+.heat-dashboard .weather-focus {
+  font-size: 11px;
+}
+
+.heat-dashboard .weather-card__top small {
+  font-size: 11px;
+}
+
+.heat-dashboard .environment-grid label {
+  font-size: 11px;
+}
+
+.heat-dashboard .environment-grid strong {
+  font-size: 19px;
+  color: #ffc17a;
+}
+
+.heat-dashboard .environment-grid small {
+  font-size: 10px;
+}
+
+.heat-dashboard .panel-badge {
+  margin-left: auto;
+}
+
+.heat-demo-badge {
+  color: #ffc17a !important;
+}
+
+.heat-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.heat-kpi {
+  min-width: 0;
+  padding: 8px 9px;
+  border: 1px solid rgba(255, 165, 92, 0.14);
+  border-left: 2px solid rgba(255, 177, 102, 0.56);
+  background: linear-gradient(90deg, rgba(90, 47, 31, 0.32), rgba(17, 21, 36, 0.5));
+}
+
+.heat-kpi span,
+.heat-kpi strong {
+  display: block;
+}
+
+.heat-kpi span {
+  overflow: hidden;
+  font-size: 11px;
+  color: #b99b8c;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.heat-kpi strong {
+  margin-top: 4px;
+  font-family: 'Bahnschrift', 'DIN Alternate', monospace;
+  font-size: 20px;
+  font-weight: 500;
+  color: #fff0e3;
+}
+
+.heat-kpi small {
+  margin-left: 3px;
+  font-size: 10px;
+  color: #9b7c6c;
+}
+
+.heat-kpi--good {
+  border-left-color: #59e8b2;
+}
+
+.heat-kpi--good strong {
+  color: #8ff6cf;
+}
+
+.heat-kpi--warn {
+  border-left-color: #ff9a5d;
+}
+
+.heat-kpi--warn strong {
+  color: #ffbd7d;
+}
+
+.heat-dashboard .sensor-table-wrap {
+  border-color: color-mix(in srgb, var(--project-accent) 22%, transparent);
+  background: rgba(11, 10, 20, 0.7);
+}
+
+.heat-dashboard .sensor-table-head {
+  color: #ffc17a;
+  border-color: color-mix(in srgb, var(--project-accent) 26%, transparent);
+  background: linear-gradient(90deg, rgba(139, 70, 37, 0.76), rgba(35, 27, 43, 0.78));
+}
+
+.heat-dashboard .sensor-row {
+  min-height: 39px;
+}
+
+.heat-dashboard .sensor-row b {
+  font-size: 12px;
+}
+
+.heat-dashboard .sensor-row small {
+  font-size: 10px;
+}
+
+.heat-dashboard .sensor-row > strong {
+  font-size: 13px;
+}
+
+.heat-dashboard .sensor-row > em {
+  font-size: 11px;
+}
+
+.heat-dashboard .sensor-row--warn {
+  border-bottom-color: rgba(255, 157, 82, 0.3);
+  background: linear-gradient(90deg, rgba(112, 57, 22, 0.32), rgba(38, 25, 29, 0.16));
+}
+
+.heat-dashboard .sensor-row--warn > strong,
+.heat-dashboard .sensor-row--warn > em {
+  color: #ffbd7d;
+}
+
+.heat-dashboard .sensor-row--warn > em {
+  padding: 2px 5px;
+  border: 1px solid rgba(255, 161, 84, 0.42);
+  background: rgba(167, 77, 18, 0.2);
+}
+
+.heat-dashboard .sensor-footnote {
+  font-size: 10px;
+  color: #987d70;
+}
+
+.heat-twin-panel {
+  background: rgba(8, 9, 18, 0.86);
+}
+
+.heat-twin-viewport {
+  background: #08090f;
+  border-color: color-mix(in srgb, var(--project-accent) 28%, transparent);
+}
+
+.heat-twin-viewport iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.heat-twin-viewport::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(5, 5, 10, 0.34), transparent 22%, transparent 66%, rgba(5, 5, 12, 0.82)),
+    radial-gradient(80% 64% at 50% 46%, transparent 56%, rgba(4, 4, 10, 0.2));
+}
+
+.heat-twin-stamp {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 9px;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: #e6d2c5;
+  border: 1px solid rgba(255, 171, 99, 0.24);
+  background: rgba(9, 8, 14, 0.74);
+  backdrop-filter: blur(5px);
+}
+
+.heat-twin-stamp span {
+  color: #ffb36e;
+}
+
+.heat-twin-legend {
+  z-index: 3;
+  font-size: 10px;
+}
+
+.legend-dot--amber {
+  color: #ffad5c;
+  background: #ffad5c;
+}
+@media (max-width: 1540px) {
+  .heat-kpi strong {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 1240px) {
+  .heat-kpi {
+    padding: 6px 7px;
+  }
+
+  .heat-kpi strong {
+    font-size: 15px;
+  }
+}
+
+@media (max-height: 800px) {
+  .heat-dashboard .weather-card {
+    margin-top: 7px;
+    padding: 8px 10px;
+  }
+
+  .heat-kpi-grid {
+    gap: 5px;
+    margin-top: 7px;
+  }
+
+  .heat-kpi {
+    padding: 5px 7px;
+  }
+
+  .heat-kpi strong {
+    margin-top: 2px;
+    font-size: 16px;
+  }
+
+  .heat-dashboard .sensor-row {
+    min-height: 34px;
+  }
+
+  .heat-dashboard .sensor-row small {
+    display: none;
+  }
+}
+
+/* 环境卡保持完整高度，空间不足时由下方测点表滚动承接。 */
+.heat-dashboard .weather-card {
+  flex-shrink: 0;
+}
+
+
+/* 保留原热网四个分析模块，只把它们纳入冷网同款三栏壳层。 */
+.heat-side-charts {
+  grid-column: 3;
+  grid-row: 1;
+  display: grid;
+  grid-template-rows: 1.1fr 0.9fr;
+  gap: 10px;
+  min-height: 0;
+}
+
+.heat-legacy-bottom {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: minmax(330px, 0.78fr) minmax(0, 1.55fr);
+  gap: 10px;
+  min-height: 0;
+}
+
+.heat-side-charts .hot-slot,
+.heat-legacy-bottom .hot-slot {
+  min-width: 0;
+  min-height: 0;
+}
+
+.heat-dashboard .hot-slot > .panel {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  padding: 11px 12px 10px;
+  border: 1px solid color-mix(in srgb, var(--project-accent) 36%, transparent);
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, rgba(38, 24, 30, 0.94), rgba(12, 13, 25, 0.93)),
+    repeating-linear-gradient(135deg, transparent 0 6px, rgba(255, 164, 92, 0.018) 6px 7px);
+  box-shadow: inset 0 0 28px rgba(255, 135, 61, 0.06), 0 8px 24px rgba(0, 0, 0, 0.28);
+  backdrop-filter: none;
+}
+
+.heat-dashboard .hot-slot .panel::before,
+.heat-dashboard .hot-slot .panel::after {
+  border-color: color-mix(in srgb, var(--project-accent) 78%, transparent);
+}
+
+.heat-dashboard .hot-slot .panel-head {
+  gap: 8px;
+  padding-bottom: 8px;
+  border-color: color-mix(in srgb, var(--project-accent) 22%, transparent);
+}
+
+.heat-dashboard .hot-slot .panel-head h2 {
+  overflow: hidden;
+  font-size: 14px;
+  letter-spacing: 0.6px;
+  color: #fff0e3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.heat-dashboard .hot-slot .panel-accent {
+  flex: 0 0 3px;
+  background: linear-gradient(180deg, var(--project-accent), color-mix(in srgb, var(--project-accent) 55%, #7b2f12));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--project-accent) 62%, transparent);
+}
+
+.heat-dashboard .hot-slot .hot-panel-date {
+  flex: 0 0 154px;
+  width: 154px;
+  margin-left: auto;
+}
+
+@media (max-width: 1540px) {
+  .heat-legacy-bottom {
+    grid-template-columns: minmax(280px, 0.72fr) minmax(0, 1.45fr);
+  }
+}
+
+
+/* 当前工况放到 3D 视口外，避免覆盖 iframe 自带的底部工具栏。 */
+.heat-twin-title-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.heat-twin-title-meta .heat-twin-legend {
+  position: static;
+  left: auto;
+  bottom: auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.heat-twin-statusbar {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(150px, 1.15fr) repeat(3, minmax(0, 1fr)) auto;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 169, 92, 0.3);
+  background: linear-gradient(90deg, rgba(18, 10, 16, 0.96), rgba(34, 20, 25, 0.9));
+}
+
+.heat-twin-statusbar > div {
+  min-width: 0;
+}
+
+.heat-twin-statusbar small,
+.heat-twin-statusbar strong,
+.heat-twin-statusbar b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.heat-twin-statusbar small {
+  font-size: 10px;
+  color: #a98775;
+}
+
+.heat-twin-statusbar strong {
+  margin-top: 2px;
+  font-family: 'Bahnschrift', 'DIN Alternate', monospace;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff0e3;
+}
+
+.heat-twin-statusbar b {
+  margin-top: 2px;
+  font-family: 'Bahnschrift', 'DIN Alternate', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  color: #ffc17a;
+}
+
+.heat-twin-statusbar em {
+  justify-self: end;
+  padding: 4px 8px;
+  font-size: 10px;
+  font-style: normal;
+  color: #ffbd7d;
+  border: 1px solid rgba(255, 164, 91, 0.4);
+  background: rgba(161, 74, 18, 0.2);
+}
+
+@media (max-width: 1540px) {
+  .heat-twin-statusbar {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 1240px) {
+  .heat-twin-title-meta .heat-twin-legend {
+    display: none;
+  }
+
+  .heat-twin-statusbar {
+    grid-template-columns: minmax(112px, 1fr) repeat(3, minmax(0, 0.9fr)) auto;
+    gap: 8px;
+    padding-inline: 9px;
+  }
+}
+
+
+/* ---------- 冷网运行指标与报警 ---------- */
+.panel-badge--alarm {
+  color: #ffe0e5;
+  border-color: rgba(255, 84, 104, 0.58);
+  background: rgba(191, 25, 50, 0.26);
+  box-shadow: 0 0 14px rgba(255, 52, 82, 0.16);
+}
+
+.lng-kpi-grid {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.lng-kpi {
+  position: relative;
+  min-height: 64px;
+  padding: 7px 8px 8px;
+  overflow: hidden;
+  border: 1px solid rgba(61, 171, 255, 0.24);
+  background:
+    linear-gradient(125deg, rgba(19, 93, 164, 0.3), transparent 58%),
+    rgba(3, 22, 53, 0.72);
+}
+
+.lng-kpi::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: #52dfff;
+  opacity: 0.78;
+}
+
+.lng-kpi > span {
+  display: block;
+  padding-right: 38px;
+  overflow: hidden;
+  font-size: 8.5px;
+  letter-spacing: 0.3px;
+  color: #7da8c7;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lng-kpi > strong {
+  display: block;
+  margin-top: 7px;
+  overflow: hidden;
+  font-family: 'Bahnschrift', 'DIN Alternate', monospace;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1;
+  color: #86efff;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lng-kpi > strong small {
+  margin-left: 3px;
+  font-size: 8px;
+  color: #6f9dba;
+}
+
+.lng-kpi > em {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  padding: 1px 4px;
+  font-size: 8px;
+  font-style: normal;
+  color: #5dffc1;
+  border: 1px solid rgba(74, 244, 176, 0.28);
+  background: rgba(24, 150, 102, 0.12);
+}
+
+.lng-kpi--warning {
+  border-color: rgba(255, 183, 81, 0.38);
+  background:
+    linear-gradient(125deg, rgba(125, 75, 17, 0.28), transparent 58%),
+    rgba(30, 23, 28, 0.72);
+}
+
+.lng-kpi--warning::before {
+  background: #ffbd5d;
+}
+
+.lng-kpi--warning > strong {
+  color: #ffd089;
+}
+
+.lng-kpi--warning > em {
+  color: #ffd089;
+  border-color: rgba(255, 193, 94, 0.38);
+  background: rgba(165, 96, 17, 0.18);
+}
+
+.lng-kpi--alarm {
+  border-color: rgba(255, 84, 104, 0.56);
+  background:
+    linear-gradient(125deg, rgba(133, 21, 45, 0.42), transparent 60%),
+    rgba(35, 13, 28, 0.78);
+  box-shadow: inset 0 0 20px rgba(255, 49, 79, 0.08);
+}
+
+.lng-kpi--alarm::before {
+  background: #ff536d;
+}
+
+.lng-kpi--alarm > strong {
+  color: #ff98a4;
+}
+
+.lng-kpi--alarm > em {
+  color: #fff0f2;
+  border-color: rgba(255, 92, 112, 0.62);
+  background: rgba(201, 25, 54, 0.56);
+}
+
+.lng-alarm-notice {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 7px;
+  align-items: center;
+  margin-top: 6px;
+  padding: 7px 8px;
+  border: 1px solid rgba(255, 84, 104, 0.45);
+  background:
+    linear-gradient(90deg, rgba(111, 16, 37, 0.55), rgba(48, 10, 27, 0.28)),
+    rgba(22, 8, 22, 0.7);
+}
+
+.lng-alarm-notice > span {
+  font-size: 8.5px;
+  letter-spacing: 0.6px;
+  color: #ff96a2;
+}
+
+.lng-alarm-notice > strong {
+  overflow: hidden;
+  font-size: 9.5px;
+  font-weight: 500;
+  color: #ffd6dc;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lng-alarm-notice > em {
+  padding: 2px 5px;
+  font-size: 8px;
+  font-style: normal;
+  color: #fff1f3;
+  background: #b51e39;
+}
+
+@media (max-height: 800px) {
+  .lng-kpi {
+    min-height: 54px;
+    padding: 6px 7px 7px;
+  }
+
+  .lng-kpi > strong {
+    margin-top: 5px;
+    font-size: 16px;
+  }
+
+  .lng-alarm-notice {
+    padding: 6px 7px;
+  }
+}
+/* ---------- 热网当前报警 ---------- */
+.heat-panel-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+.heat-dashboard .heat-panel-badges .panel-badge {
+  margin-left: 0;
+}
+
+.heat-alarm-notice {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 7px;
+  align-items: center;
+  margin-top: 7px;
+  padding: 7px 8px;
+  border: 1px solid rgba(255, 108, 75, 0.5);
+  background:
+    linear-gradient(90deg, rgba(128, 35, 20, 0.58), rgba(57, 15, 21, 0.28)),
+    rgba(28, 10, 18, 0.72);
+}
+
+.heat-alarm-notice > span {
+  font-size: 9px;
+  letter-spacing: 0.6px;
+  color: #ffad91;
+}
+
+.heat-alarm-notice > strong {
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 500;
+  color: #ffe1d7;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.heat-alarm-notice > em {
+  padding: 2px 5px;
+  font-size: 8px;
+  font-style: normal;
+  color: #fff3ee;
+  background: #bd2f24;
+}
+
+.heat-dashboard .sensor-row--alarm {
+  border-bottom-color: rgba(255, 82, 73, 0.46);
+  background: linear-gradient(90deg, rgba(116, 22, 24, 0.52), rgba(52, 10, 19, 0.22));
+}
+
+.heat-dashboard .sensor-row--alarm > strong {
+  color: #ff9e91;
+}
+
+.heat-dashboard .sensor-row--alarm > em {
+  padding: 2px 5px;
+  color: #fff1ee;
+  border: 1px solid rgba(255, 92, 78, 0.58);
+  background: rgba(192, 37, 30, 0.54);
+}
+
+@media (max-height: 800px) {
+  .heat-alarm-notice {
+    padding: 6px 7px;
+  }
 }

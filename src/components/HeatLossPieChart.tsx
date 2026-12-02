@@ -186,6 +186,8 @@ export default function HeatLossPieChart() {
     const cx = width / 2 + 20
     const cy = height / 2 + 20
     const hoverScale = 1.05
+    const annotationFont = height < 110 ? 10.5 : 12
+    const annotationGap = height < 110 ? 12 : 14
 
     return (
       <svg width={width} height={height} style={{ display: 'block' }}>
@@ -246,34 +248,76 @@ export default function HeatLossPieChart() {
 
         {/* 图例 */}
         <rect x={0} y={20} width={12} height={12} fill="#483d8b" />
-        <text x={20} y={30} fill="#fff" fontSize="10">
+        <text x={20} y={30} fill="#fff" fontSize="11">
           管道散热损失(KJ/天)
         </text>
         <rect x={0} y={40} width={12} height={12} fill="#006400" />
-        <text x={20} y={50} fill="#fff" fontSize="10">
+        <text x={20} y={50} fill="#fff" fontSize="11">
           疏水质量损失热量(KJ/天)
         </text>
         <rect x={0} y={60} width={12} height={12} fill="#8b0000" />
-        <text x={20} y={70} fill="#fff" fontSize="10">
+        <text x={20} y={70} fill="#fff" fontSize="11">
           蒸汽质量损失热量(KJ/天)
         </text>
 
-        <text x="62%" y="34%" fill="#fff" fontSize="0.7rem" fontWeight="bold" textAnchor="middle">
+        <text
+          x="61%"
+          y={height * 0.28}
+          fill="#fff"
+          fontSize={annotationFont}
+          fontWeight="bold"
+          textAnchor="middle"
+        >
           {drainHeatLossTotal.toFixed(1)}
         </text>
-        <text x="62%" y="39%" fill="#fff" fontSize="0.7rem" fontWeight="bold" textAnchor="middle">
+        <text
+          x="61%"
+          y={height * 0.28 + annotationGap}
+          fill="#fff"
+          fontSize={annotationFont}
+          fontWeight="bold"
+          textAnchor="middle"
+        >
           {DRAIN_PERCENT}%
         </text>
-        <text x="70%" y="44%" fill="#fff" fontSize="0.7rem" fontWeight="bold" textAnchor="middle">
+        <text
+          x="73%"
+          y={height * 0.52}
+          fill="#fff"
+          fontSize={annotationFont}
+          fontWeight="bold"
+          textAnchor="middle"
+        >
           {steamHeatLossTotal.toFixed(1)}
         </text>
-        <text x="70%" y="49%" fill="#fff" fontSize="0.7rem" fontWeight="bold" textAnchor="middle">
+        <text
+          x="73%"
+          y={height * 0.52 + annotationGap}
+          fill="#fff"
+          fontSize={annotationFont}
+          fontWeight="bold"
+          textAnchor="middle"
+        >
           {STEAM_PERCENT}%
         </text>
-        <text x="56%" y="67%" fill="#fff" fontSize="0.7rem" fontWeight="bold" textAnchor="middle">
+        <text
+          x="54%"
+          y={height * 0.7}
+          fill="#fff"
+          fontSize={annotationFont}
+          fontWeight="bold"
+          textAnchor="middle"
+        >
           {pipeHeatLossTotal.toFixed(1)}
         </text>
-        <text x="56%" y="72%" fill="#fff" fontSize="0.7rem" fontWeight="bold" textAnchor="middle">
+        <text
+          x="54%"
+          y={height * 0.7 + annotationGap}
+          fill="#fff"
+          fontSize={annotationFont}
+          fontWeight="bold"
+          textAnchor="middle"
+        >
           {PIPE_PERCENT}%
         </text>
       </svg>

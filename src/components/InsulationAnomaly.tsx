@@ -501,7 +501,7 @@ export default function InsulationAnomaly() {
           y={boxY + 15}
           textAnchor="middle"
           fill="#ffd966"
-          fontSize="10"
+          fontSize="11"
           fontWeight="bold"
         >
           {tooltip.point}
@@ -511,7 +511,7 @@ export default function InsulationAnomaly() {
           y={boxY + 28}
           textAnchor="middle"
           fill="#fff"
-          fontSize="10"
+          fontSize="11"
         >
           温度: {tooltip.temp} °C
         </text>
@@ -520,7 +520,7 @@ export default function InsulationAnomaly() {
           y={boxY + 40}
           textAnchor="middle"
           fill="#fff"
-          fontSize="10"
+          fontSize="11"
         >
           环境温度: {envTemperature} °C
         </text>
@@ -529,7 +529,7 @@ export default function InsulationAnomaly() {
           y={boxY + 52}
           textAnchor="middle"
           fill="#fff"
-          fontSize="10"
+          fontSize="11"
         >
           风速: {windSpeed} m/s
         </text>
@@ -538,7 +538,7 @@ export default function InsulationAnomaly() {
           y={boxY + 64}
           textAnchor="middle"
           fill="#fff"
-          fontSize="10"
+          fontSize="11"
         >
           热损失: {tooltip.loss}
         </text>
@@ -580,7 +580,7 @@ export default function InsulationAnomaly() {
           y={boxY + 15}
           textAnchor="middle"
           fill="#ffd966"
-          fontSize="10"
+          fontSize="11"
           fontWeight="bold"
         >
           {tooltip2.date}
@@ -590,7 +590,7 @@ export default function InsulationAnomaly() {
           y={boxY + 28}
           textAnchor="middle"
           fill="#fff"
-          fontSize="10"
+          fontSize="11"
         >
           温度: {tooltip2.temp} °C
         </text>
@@ -599,7 +599,7 @@ export default function InsulationAnomaly() {
           y={boxY + 40}
           textAnchor="middle"
           fill="#fff"
-          fontSize="10"
+          fontSize="11"
         >
           环境温度: {tooltip2.envTemperature} °C
         </text>
@@ -608,7 +608,7 @@ export default function InsulationAnomaly() {
           y={boxY + 52}
           textAnchor="middle"
           fill="#fff"
-          fontSize="10"
+          fontSize="11"
         >
           风速: {tooltip2.windSpeed} m/s
         </text>
@@ -617,7 +617,13 @@ export default function InsulationAnomaly() {
   }
 
   const renderChart = () => {
-    const padding: Padding = { top: 60, right: 30, bottom: 50, left: width * 0.3 }
+    const compact = height < 150
+    const padding: Padding = {
+      top: compact ? 34 : 54,
+      right: 30,
+      bottom: compact ? 30 : 52,
+      left: width * 0.3,
+    }
     const chartWidth = width - padding.left - padding.right
     const chartHeight = height - padding.top - padding.bottom
 
@@ -678,26 +684,16 @@ export default function InsulationAnomaly() {
     const sY = (temp: number) => padding.top + chartHeight - (temp / maxVal) * chartHeight
 
     const radius = Math.min(width, height)
+    const pipeLabels = pipeHolderNums
+      .flatMap((label, index) => (label ? [{ label, index }] : []))
+      .filter((_, index) => index % 2 === 0)
+    const yTickCount = compact ? 3 : 5
+    const yTicks = Array.from({ length: yTickCount }, (_, index) => index / (yTickCount - 1))
+    const legendY = compact ? 18 : 40
 
     return (
       <>
-        <div
-          style={{
-            margin: '20px 150px -50px 14px',
-            display: 'flex',
-            justifyContent: 'flex-end',
-          }}
-        >
-          <DatePicker
-            size={'small'}
-            showTime={{ format: 'HH' }}
-            placeholder="选择时间"
-            value={selectedDate}
-            onChange={(date, dateString) => onChange(date, dateString)}
-            onOk={onOk}
-            format="YYYY-MM-DD HH"
-          />
-        </div>
+
         <svg width={width} height={height}>
           {/*<text*/}
           {/*  x={width / 2}*/}
@@ -711,66 +707,66 @@ export default function InsulationAnomaly() {
           {/*</text>*/}
 
           {/* 图例 */}
-          {/* <line x1={padding.left} y1={40} x2={padding.left + 20} y2={40} stroke="#ffd966" strokeWidth="2" /> */}
+          {/* <line x1={padding.left} y1={legendY} x2={padding.left + 20} y2={legendY} stroke="#ffd966" strokeWidth="2" /> */}
           <line
             x1={padding.left - 10}
-            y1={40}
+            y1={legendY}
             x2={padding.left + 10}
-            y2={40}
+            y2={legendY}
             stroke="#ff3eff"
             strokeWidth="2"
           />
-          <text x={padding.left + 15} y={44} fill="#fff" fontSize="0.7rem">
+          <text x={padding.left + 15} y={legendY + 4} fill="#fff" fontSize="11">
             光纤-0°
           </text>
           <line
             x1={padding.left + 65}
-            y1={40}
+            y1={legendY}
             x2={padding.left + 85}
-            y2={40}
+            y2={legendY}
             stroke="#33ff33"
             strokeWidth="2"
           />
-          <text x={padding.left + 90} y={44} fill="#fff" fontSize="0.7rem">
+          <text x={padding.left + 90} y={legendY + 4} fill="#fff" fontSize="11">
             光纤-45°
           </text>
           <line
             x1={padding.left + 140}
-            y1={40}
+            y1={legendY}
             x2={padding.left + 160}
-            y2={40}
+            y2={legendY}
             stroke="#33ffff"
             strokeWidth="2"
           />
-          <text x={padding.left + 165} y={44} fill="#fff" fontSize="0.7rem">
+          <text x={padding.left + 165} y={legendY + 4} fill="#fff" fontSize="11">
             光纤-225°
           </text>
           <line
             x1={padding.left + 220}
-            y1={40}
+            y1={legendY}
             x2={padding.left + 240}
-            y2={40}
+            y2={legendY}
             stroke="#ff6666"
             strokeWidth="2"
             strokeDasharray="10 5"
           />
-          <text x={padding.left + 245} y={44} fill="#fff" fontSize="0.7rem">
+          <text x={padding.left + 245} y={legendY + 4} fill="#fff" fontSize="11">
             异常温度线
           </text>
 
-          {/* <circle cx={width - padding.right - 170} cy={40} r="4" fill="#6ce0ff" />
-        <text x={width - padding.right - 162} y={44} fill="#fff" fontSize="10">表面温度</text> */}
-          <circle cx={width - padding.right - 108} cy={40} r="4" fill="#ff6666" />
-          <text x={width - padding.right - 100} y={44} fill="#fff" fontSize="10">
+          {/* <circle cx={width - padding.right - 170} cy={legendY} r="4" fill="#6ce0ff" />
+        <text x={width - padding.right - 162} y={legendY + 4} fill="#fff" fontSize="11">表面温度</text> */}
+          <circle cx={width - padding.right - 108} cy={legendY} r="4" fill="#ff6666" />
+          <text x={width - padding.right - 100} y={legendY + 4} fill="#fff" fontSize="11">
             数据异常点
           </text>
-          <circle cx={width - padding.right - 38} cy={40} r="4" fill="#ffff00" />
-          <text x={width - padding.right - 30} y={44} fill="#fff" fontSize="10">
+          <circle cx={width - padding.right - 38} cy={legendY} r="4" fill="#ffff00" />
+          <text x={width - padding.right - 30} y={legendY + 4} fill="#fff" fontSize="11">
             设备异常点
           </text>
 
           {/* 网格线 */}
-          {[0, 0.2, 0.4, 0.6, 0.8, 1].map((ratio) => {
+          {yTicks.map((ratio) => {
             const y = sY(ratio * maxVal)
             return (
               <line
@@ -801,27 +797,32 @@ export default function InsulationAnomaly() {
           />
 
           {/* 标签 */}
-          {pipeHolderNums.map((lbl, i) => (
-            <text
-              key={i}
-              x={scaleXTag(i) + 12}
-              y={height - padding.bottom + 15}
-              fill="#fff"
-              fontSize="9"
-              textAnchor="middle"
-            >
-              {lbl}
-            </text>
-          ))}
-          {Array.from({ length: 6 }).map((_, idx) => {
-            const val = minVal + ((maxVal - minVal) / 5) * idx
+          {pipeLabels.map(({ label, index }) => {
+            const x = scaleXTag(index) + (compact ? 0 : 12)
+            const y = height - padding.bottom + (compact ? 12 : 20)
             return (
               <text
-                key={idx}
+                key={index}
+                x={x}
+                y={y}
+                transform={compact ? undefined : `rotate(-50 ${x} ${y})`}
+                fill="#fff"
+                fontSize="10.5"
+                textAnchor={compact ? 'middle' : 'end'}
+              >
+                {label}
+              </text>
+            )
+          })}
+          {yTicks.filter((ratio) => !compact || ratio > 0).map((ratio) => {
+            const val = minVal + (maxVal - minVal) * ratio
+            return (
+              <text
+                key={ratio}
                 x={padding.left - 6}
                 y={scaleYTag(val) + 9}
                 fill="#fff"
-                fontSize="9"
+                fontSize="10.5"
                 textAnchor="end"
               >
                 {val.toFixed(1) + '℃'}
@@ -942,7 +943,7 @@ export default function InsulationAnomaly() {
             dominantBaseline="middle"
             textAnchor="middle"
             fill="#000"
-            fontSize="16"
+            fontSize="18"
           >
             管道
           </text>
@@ -962,9 +963,9 @@ export default function InsulationAnomaly() {
           </defs>
           <text
             x={padding.left / 2}
-            y={height / 4 - 6}
+            y={height / 2 - height / 4 - 14}
             fill="#fff"
-            fontSize="12"
+            fontSize="13"
             textAnchor="middle"
           >
             光纤-0°
@@ -972,21 +973,21 @@ export default function InsulationAnomaly() {
           {/* <line x1={padding.left/2} y1={height/4} x2={scaleX(0)-2} y2={scaleY(temperatures1[0])} stroke="#66009D" stroke-width="2"/> */}
 
           <text
-            x={padding.left / 2 - (height / 4) * Math.sin(Math.PI / 4) - 9}
-            y={height / 2 - (height / 4) * Math.cos(Math.PI / 4) - 12}
+            x={padding.left / 2 - (height / 4) * Math.sin(Math.PI / 4) - 12}
+            y={height / 2 - (height / 4) * Math.cos(Math.PI / 4)}
             fill="#fff"
-            fontSize="12"
-            textAnchor="middle"
+            fontSize="13"
+            textAnchor="end"
           >
             光纤-45°
           </text>
           {/* <line x1={padding.left/2-(height/4)*Math.sin(Math.PI/4)} y1={height/2-(height/4)*Math.cos(Math.PI/4)} x2={scaleX(0)-2} y2={scaleY(temperatures2[0])} stroke="#2200AA" stroke-width="2"/> */}
 
           <text
-            x={padding.left / 2 + (height / 4) * Math.sin(Math.PI / 4) + 15}
-            y={height / 2 + (height / 4) * Math.cos(Math.PI / 4) + 18}
+            x={padding.left / 2}
+            y={height / 2 + height / 4 + 30}
             fill="#fff"
-            fontSize="12"
+            fontSize="13"
             textAnchor="middle"
           >
             光纤-225°
@@ -1235,6 +1236,16 @@ export default function InsulationAnomaly() {
         <div className="panel-head">
           <span className="panel-accent" />
           <h2>绝热异常及定位</h2>
+          <DatePicker
+            className="hot-panel-date"
+            size="small"
+            showTime={{ format: 'HH' }}
+            placeholder="选择时间"
+            value={selectedDate}
+            onChange={(date, dateString) => onChange(date, dateString)}
+            onOk={onOk}
+            format="YYYY-MM-DD HH"
+          />
         </div>
         <div ref={containerRef} style={{ flex: 1, minHeight: 0 }}>
           {loading ? renderLoading() : renderChart()}
@@ -1283,7 +1294,7 @@ export default function InsulationAnomaly() {
           <div style={{ background: '#001127', margin: '10px 0px 0px 0px' }}>
             <svg width={width2} height={height2}>
               {/* 图例 */}
-              {/* <line x1={padding.left} y1={40} x2={padding.left + 20} y2={40} stroke="#ffd966" strokeWidth="2" /> */}
+              {/* <line x1={padding.left} y1={legendY} x2={padding.left + 20} y2={legendY} stroke="#ffd966" strokeWidth="2" /> */}
               <line
                 x1={padding.left + 15}
                 y1={20}
@@ -1292,7 +1303,7 @@ export default function InsulationAnomaly() {
                 stroke="#ff3eff"
                 strokeWidth="2"
               />
-              <text x={padding.left + 40} y={24} fill="#fff" fontSize="0.7rem">
+              <text x={padding.left + 40} y={24} fill="#fff" fontSize="11">
                 光纤-0°
               </text>
               <line
@@ -1303,7 +1314,7 @@ export default function InsulationAnomaly() {
                 stroke="#33ff33"
                 strokeWidth="2"
               />
-              <text x={padding.left + 115} y={24} fill="#fff" fontSize="0.7rem">
+              <text x={padding.left + 115} y={24} fill="#fff" fontSize="11">
                 光纤-45°
               </text>
               <line
@@ -1314,12 +1325,12 @@ export default function InsulationAnomaly() {
                 stroke="#33ffff"
                 strokeWidth="2"
               />
-              <text x={padding.left + 190} y={24} fill="#fff" fontSize="0.7rem">
+              <text x={padding.left + 190} y={24} fill="#fff" fontSize="11">
                 光纤-225°
               </text>
 
               {/* 网格线 */}
-              {[0, 0.2, 0.4, 0.6, 0.8, 1].map((ratio) => {
+              {[0, 0.25, 0.5, 0.75, 1].map((ratio) => {
                 const y = sY(ratio * maxVal)
                 return (
                   <line
@@ -1356,7 +1367,7 @@ export default function InsulationAnomaly() {
                   x={scaleXTag(i) + 12}
                   y={height2 - padding.bottom + 15}
                   fill="#fff"
-                  fontSize="9"
+                  fontSize="10.5"
                   textAnchor="middle"
                 >
                   {lbl}
@@ -1370,7 +1381,7 @@ export default function InsulationAnomaly() {
                     x={padding.left - 6}
                     y={scaleYTag(val) + 9}
                     fill="#fff"
-                    fontSize="9"
+                    fontSize="10.5"
                     textAnchor="end"
                   >
                     {val.toFixed(1) + '℃'}
@@ -1586,4 +1597,3 @@ export default function InsulationAnomaly() {
     </>
   )
 }
-

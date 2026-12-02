@@ -79,7 +79,7 @@ export default function TrendChart({
       viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
       preserveAspectRatio="xMidYMid meet"
       role="img"
-      aria-label="模拟监测趋势图"
+      aria-label="监测趋势图"
     >
       <defs>
         <linearGradient id={`${gradientId}-area`} x1="0" y1="0" x2="0" y2="1">

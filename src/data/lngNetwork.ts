@@ -226,8 +226,8 @@ export const lngTotalPipelineKm = lngPipelines.reduce(
 
 /** 冷网运行汇总（大屏统计信息） */
 export const lngOverview = {
-  designCapacity: 1700,
-  runningCapacity: 1536,
+  designCapacity: 3200,
+  runningCapacity: 2850,
   stationTotal: lngNodes.length,
   onlineStations: lngNodes.length,
   lossPercent: 3.1,
@@ -239,7 +239,7 @@ export const lngOverview = {
 
 /** 冷网设计值与实时运行值比对项 */
 export const lngCompareItems: CompareItem[] = [
-  { key: 'flow', label: '总供冷量', unit: 't/h', design: 1680, actual: 1536, better: 'higher', precision: 0 },
+  { key: 'flow', label: '总供冷量', unit: 't/h', design: 3200, actual: 2850, better: 'higher', precision: 0 },
   { key: 'pressure', label: '主干供液压力', unit: 'MPa', design: 1.2, actual: 1.12, better: 'higher', precision: 2 },
   { key: 'temp', label: '供冷温度', unit: '℃', design: -8, actual: -7.2, better: 'lower', precision: 1 },
   { key: 'loss', label: '管网冷损率', unit: '%', design: 3, actual: 3.1, better: 'lower', precision: 1 },

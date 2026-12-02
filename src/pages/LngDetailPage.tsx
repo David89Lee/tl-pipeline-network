@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useEffect, useState, type CSSProperties } from 'react'
+import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import AppHeader from '../components/AppHeader'
 import TrendChart, { type ChartSeries } from '../components/TrendChart'
 import lngDisplay from '../assets/lng-display.png'
+import { canOpenProjectDetail, getDemoProject } from '../data/demoProjects'
 
 type SensorDefinition = {
   id: string
@@ -62,6 +63,14 @@ function seriesFrom(
 
 export default function LngDetailPage() {
   const navigate = useNavigate()
+  const params = useParams()
+  const [searchParams] = useSearchParams()
+  const project = getDemoProject(params.projectId ?? searchParams.get('project'))
+  const projectName = project?.name ?? '龙口LNG冷网'
+  const projectAccent = project?.accent ?? '#9f8cff'
+  const environment = project?.environment ?? { temperature: 26.5, windSpeed: 3.2, humidity: 68 }
+  const themeClass = project ? ` project-theme--${project.id}` : ' project-theme--longkou-lng'
+  const layoutClass = ` layout--${project?.layout ?? 'operations'}`
   const [tick, setTick] = useState(0)
   const [zoom, setZoom] = useState(1)
   const [selectedPoint, setSelectedPoint] = useState(displayPoints[1])
@@ -75,9 +84,9 @@ export default function LngDetailPage() {
   const dateText = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}.${String(now.getDate()).padStart(2, '0')}`
   const weekText = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'][now.getDay()]
 
-  const ambientTemperature = round1(26.5 + Math.sin(tick * 0.6) * 0.2)
-  const windSpeed = round1(3.2 + Math.cos(tick * 0.45) * 0.2)
-  const humidity = Math.round(68 + Math.sin(tick * 0.5) * 2)
+  const ambientTemperature = round1(environment.temperature + Math.sin(tick * 0.6) * 0.2)
+  const windSpeed = round1(environment.windSpeed + Math.cos(tick * 0.45) * 0.2)
+  const humidity = Math.round(environment.humidity + Math.sin(tick * 0.5) * 2)
 
   const sensorRows = sensorDefinitions.map((sensor, index) => ({
     ...sensor,
@@ -121,9 +130,27 @@ export default function LngDetailPage() {
   const currentTraditional = traditionalLoss[traditionalLoss.length - 1]
   const currentPrefab = prefabLoss[prefabLoss.length - 1]
 
+  const outletTemperature = round1(-162.2 + Math.sin(tick * 0.4) * 0.3)
+  const supplyPressure = 0.86 + Math.cos(tick * 0.35) * 0.02
+  const coolingLoad = round1(18.6 + Math.sin(tick * 0.45) * 0.4)
+  const coldLossRate = round1(6.8 + Math.sin(tick * 0.3) * 0.2)
+  const systemAvailability = round1(98.7 + Math.cos(tick * 0.2) * 0.1)
+  const operatingMetrics = [
+    { label: '冷源出口温度', value: outletTemperature.toFixed(1), unit: '℃', status: '正常', tone: 'normal' },
+    { label: '供冷压力', value: supplyPressure.toFixed(2), unit: 'MPa', status: '正常', tone: 'normal' },
+    { label: '瞬时冷量', value: coolingLoad.toFixed(1), unit: 'MW', status: '正常', tone: 'normal' },
+    { label: '管道冷损率', value: coldLossRate.toFixed(1), unit: '%', status: '预警', tone: 'warning' },
+    { label: '保冷异常点', value: '1', unit: '点', status: '报警', tone: 'alarm' },
+    { label: '系统可用率', value: systemAvailability.toFixed(1), unit: '%', status: '正常', tone: 'normal' },
+  ]
+
+  if (!project || !canOpenProjectDetail(project.id)) {
+    return <Navigate to="/network/lng" replace />
+  }
+
   return (
-    <div className="lng-dashboard">
-      <AppHeader network="lng" />
+    <div className={`lng-dashboard${themeClass}${layoutClass}`} style={{ '--project-accent': projectAccent, '--project-accent-2': project?.secondary ?? '#5b8cff' } as CSSProperties}>
+      <AppHeader network="lng" projectName={projectName} projectCode={project?.code} accent={projectAccent} />
 
       <main className="lng-dashboard__body">
         <section className="lng-panel sensor-panel">
@@ -133,19 +160,20 @@ export default function LngDetailPage() {
               <h2>光纤监测总览</h2>
               <p>OPTICAL FIBER OVERVIEW</p>
             </div>
-            <span className="panel-badge">模拟数据</span>
+            <span className="panel-badge panel-badge--alarm">报警 1</span>
           </div>
 
           <div className="weather-card">
             <div className="weather-card__top">
               <div>
-                <span className="weather-location">龙口 LNG 接收站</span>
+                <span className="weather-location">{projectName}</span>
+                <em className="weather-focus">{project?.focus ?? '管道保冷 · 光纤温度监测'}</em>
                 <strong>{dateText}</strong>
-                <small>{weekText} · 天气晴朗</small>
+                <small>{weekText} · {project?.location ?? '烟台龙口港区'} · 天气晴朗</small>
               </div>
               <div className="weather-symbol" aria-hidden="true">
                 <span>☀</span>
-                <i>26°</i>
+                <i>{Math.round(environment.temperature)}°</i>
               </div>
             </div>
             <div className="environment-grid">
@@ -162,6 +190,22 @@ export default function LngDetailPage() {
                 <strong>{humidity}<small>%</small></strong>
               </div>
             </div>
+          </div>
+
+          <div className="lng-kpi-grid" aria-label="冷网运行指标">
+            {operatingMetrics.map((metric) => (
+              <div className={`lng-kpi lng-kpi--${metric.tone}`} key={metric.label}>
+                <span>{metric.label}</span>
+                <strong>{metric.value}<small>{metric.unit}</small></strong>
+                <em>{metric.status}</em>
+              </div>
+            ))}
+          </div>
+
+          <div className="lng-alarm-notice" role="status">
+            <span>当前报警</span>
+            <strong>ST-64-15 · 保冷层表面温度 -10.0℃</strong>
+            <em>高风险</em>
           </div>
 
           <div className="sensor-table-wrap">
@@ -198,8 +242,12 @@ export default function LngDetailPage() {
           </div>
 
           <div className="twin-viewport">
+            <div className="twin-project-stamp">
+              <span>{project?.code ?? 'LK-LNG-05'}</span>
+              <strong>{project?.location ?? '烟台龙口港区'}</strong>
+            </div>
             <div className="twin-scene" style={{ transform: `scale(${zoom})` }}>
-              <img src={lngDisplay} alt="龙口 LNG 管道保冷系统三维展示图" draggable="false" />
+              <img src={lngDisplay} alt={`${projectName}管道保冷系统三维展示图`} draggable="false" />
               <div className="twin-shade" />
               {displayPoints.map((point) => (
                 <button
@@ -228,8 +276,8 @@ export default function LngDetailPage() {
               <span><i className="legend-dot legend-dot--red" />异常定位</span>
             </div>
 
-            <button type="button" className="twin-back" onClick={() => navigate('/')}>
-              ← 返回管网总览
+            <button type="button" className="twin-back" onClick={() => navigate('/network/lng')}>
+              ← 返回冷网综合总览
             </button>
 
             <div className="twin-point-card">

@@ -26,7 +26,7 @@ interface TooltipState {
   loss: number
 }
 
-const PADDING = 50
+const PADDING = 46
 
 function isValidPoint(point: InsulationPerformanceUnit): point is ValidPoint {
   return point.Loss != null && point.PredictedLifespan != null
@@ -39,13 +39,14 @@ function scaleFuncs2(
   maxValy: number,
   width: number,
   height: number,
+  padding = PADDING,
 ) {
   return {
     scaleX: (val: number) =>
-      PADDING + ((val - minValx) / (maxValx - minValx)) * (width - PADDING * 2),
+      padding + ((val - minValx) / (maxValx - minValx)) * (width - padding * 2),
     scaleY: (val: number) =>
-      height - PADDING - ((val - minValy) / (maxValy - minValy)) * (height - PADDING * 2),
-    padding: PADDING,
+      height - padding - ((val - minValy) / (maxValy - minValy)) * (height - padding * 2),
+    padding,
   }
 }
 
@@ -100,7 +101,7 @@ function renderTooltip(tooltip: TooltipState | null, width: number) {
         y={boxY + 15}
         textAnchor="middle"
         fill="#fff"
-        fontSize="10"
+        fontSize="11"
         fontWeight="bold"
       >
         {tooltip.label}
@@ -110,7 +111,7 @@ function renderTooltip(tooltip: TooltipState | null, width: number) {
         y={boxY + 28}
         textAnchor="middle"
         fill="#ffd966"
-        fontSize="10"
+        fontSize="11"
         fontWeight="bold"
       >
         剩余寿命: {tooltip.value.toFixed(2)}
@@ -120,7 +121,7 @@ function renderTooltip(tooltip: TooltipState | null, width: number) {
         y={boxY + 40}
         textAnchor="middle"
         fill="#6ce0ff"
-        fontSize="10"
+        fontSize="11"
         fontWeight="bold"
       >
         平均热损: {tooltip.loss.toFixed(2)}
@@ -191,6 +192,9 @@ export default function InsulationPerformance() {
     const maxValx = hasData ? Math.max(...points.map((item) => item.Loss)) * 1.1 : 30
     const minValy = hasData ? Math.min(...points.map((item) => item.PredictedLifespan)) * 0.9 : 0
     const maxValy = hasData ? Math.max(...points.map((item) => item.PredictedLifespan)) * 1.1 : 30
+    const compact = height < 152
+    const yTickCount = compact ? 3 : 6
+    const yTicks = Array.from({ length: yTickCount }, (_, index) => index / (yTickCount - 1))
     const { scaleX, scaleY, padding } = scaleFuncs2(
       minValx,
       maxValx,
@@ -198,6 +202,7 @@ export default function InsulationPerformance() {
       maxValy,
       width,
       height,
+      compact ? 34 : PADDING,
     )
 
     // 除最后一个点（热损到标准值的截距点）外，其余点连成实线
@@ -219,12 +224,12 @@ export default function InsulationPerformance() {
       points.length >= 2 ? points[points.length - 2].PredictedLifespan : undefined
 
     return (
-      <svg width={width} height={height} style={{ animation: 'chartFadeIn 0.8s ease', marginTop: '14px'}}>
+      <svg width={width} height={height} style={{ animation: 'chartFadeIn 0.8s ease'}}>
         {/* 标题 */}
         {/* <text x={width / 2} y={25} textAnchor="middle" fill="#00eaff" fontSize="18" fontWeight="bold">
           绝热系统寿命监控及预测
         </text> */}
-        <text x={width - padding} y={35} textAnchor="end" fill="#ffd966" fontSize="11">
+        <text x={width - padding} y={35} textAnchor="end" fill="#ffd966" fontSize="12">
           {hasData
             ? `预测寿命: ${predictedLifespan && predictedLifespan > 0 ? predictedLifespan.toFixed(1) : '∞'}年`
             : '暂无预测数据'}
@@ -239,22 +244,19 @@ export default function InsulationPerformance() {
           y2={height - padding}
           stroke="#6ce0ff"
         />
-        <text x={padding} y={39} textAnchor="middle" fill="#fff" fontSize="10">
+        <text x={padding} y={20} textAnchor="middle" fill="#fff" fontSize="11">
           剩余年限/年
         </text>
-        <text x={width - padding - 4} y={height - padding} fill="#fff" fontSize="10">
-          年平均热
-          <tspan x={width - padding - 4} y={height - padding + 10}>
-            损失W/m²
-          </tspan>
+        <text x={width - padding - 4} y={58} textAnchor="end" fill="#fff" fontSize="10.5">
+          平均热损 W/m²
         </text>
 
         {/* 网格线 */}
-        {Array.from({ length: 6 }).map((_, idx) => {
-          const val = minValy + ((maxValy - minValy) / 5) * idx
+        {yTicks.map((ratio) => {
+          const val = minValy + (maxValy - minValy) * ratio
           return (
             <line
-              key={idx}
+              key={ratio}
               x1={padding}
               y1={scaleY(val)}
               x2={width - padding - 5}
@@ -263,40 +265,36 @@ export default function InsulationPerformance() {
             />
           )
         })}
-        <line
-          key={6}
-          x1={padding}
-          y1={scaleY(30)}
-          x2={width - padding - 5}
-          y2={scaleY(30)}
-          stroke="rgba(108,224,255,0.15)"
-        />
+
 
         {/* 标签 */}
-        {points.map((lbl, i) => (
-          <text
-            key={i}
-            x={scaleX(lbl.Loss)}
-            y={height - padding + 12}
-            fill="#fff"
-            fontSize="9"
-            textAnchor="middle"
-          >
-            {lbl.Loss.toFixed(2)}
-          </text>
-        ))}
-        {Array.from({ length: 5 }).map((_, idx) => {
-          const val = minValy + ((maxValy - minValy) / 5) * idx
+        {points.map((lbl, i) => {
+          if (i % 3 !== 0) return null
+          const x = scaleX(lbl.Loss)
+          const y = height - padding + (compact ? 12 : 16)
           return (
-            <text key={idx} x={padding - 8} y={scaleY(val) + 3} fill="#fff" fontSize="9" textAnchor="end">
+            <text
+              key={i}
+              x={x}
+              y={y}
+              transform={compact ? undefined : `rotate(-30 ${x} ${y})`}
+              fill="#fff"
+              fontSize="10.5"
+              textAnchor={compact ? 'middle' : 'end'}
+            >
+              {lbl.Loss.toFixed(2)}
+            </text>
+          )
+        })}
+        {yTicks.map((ratio) => {
+          const val = minValy + (maxValy - minValy) * ratio
+          return (
+            <text key={ratio} x={padding - 8} y={scaleY(val) + 3} fill="#fff" fontSize="10.5" textAnchor="end">
               {val.toFixed(1)}
             </text>
           )
         })}
-        {/* 最上面的 y 坐标标签单独标 */}
-        <text key={5} x={padding - 8} y={scaleY(30) + 3} fill="#fff" fontSize="9" textAnchor="end">
-          30
-        </text>
+
 
         {/* 动画线条 */}
         {hasData && (

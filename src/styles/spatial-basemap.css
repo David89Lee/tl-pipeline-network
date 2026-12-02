@@ -1,0 +1,253 @@
+.spatial-basemap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  background:
+    radial-gradient(72% 64% at 50% 42%, rgba(28, 89, 113, 0.22), transparent 74%),
+    #06111b;
+}
+
+.spatial-basemap--steam {
+  --basemap-tint: rgba(188, 103, 48, 0.07);
+  --basemap-edge: rgba(255, 153, 83, 0.18);
+  --basemap-route: rgba(255, 173, 95, 0.48);
+  --basemap-route-active: rgba(255, 98, 76, 0.9);
+}
+
+.spatial-basemap--lng {
+  --basemap-tint: rgba(42, 145, 188, 0.08);
+  --basemap-edge: rgba(102, 207, 246, 0.18);
+  --basemap-route: rgba(104, 207, 249, 0.48);
+  --basemap-route-active: rgba(255, 98, 113, 0.92);
+}
+
+.spatial-basemap--global {
+  --basemap-tint: rgba(33, 135, 155, 0.08);
+  --basemap-edge: rgba(90, 210, 234, 0.18);
+  --basemap-route: rgba(91, 203, 232, 0.48);
+  --basemap-route-active: rgba(255, 98, 113, 0.92);
+}
+
+.spatial-basemap:active {
+  cursor: grabbing;
+}
+
+.spatial-basemap__tiles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.spatial-basemap__tile {
+  position: absolute;
+  display: block;
+  width: 256px;
+  height: 256px;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0.96;
+  user-select: none;
+  filter: invert(0.88) hue-rotate(180deg) brightness(0.92) saturate(0.55) contrast(1.03);
+}
+
+.spatial-basemap::before,
+.spatial-basemap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.spatial-basemap::before {
+  background:
+    linear-gradient(180deg, rgba(3, 12, 20, 0.14), transparent 14%, transparent 84%, rgba(2, 9, 16, 0.42)),
+    var(--basemap-tint);
+  mix-blend-mode: multiply;
+}
+
+.spatial-basemap::after {
+  background:
+    radial-gradient(74% 70% at 50% 46%, transparent 62%, rgba(1, 7, 12, 0.3) 100%),
+    linear-gradient(90deg, rgba(1, 7, 12, 0.17), transparent 18%, transparent 82%, rgba(1, 7, 12, 0.15));
+  box-shadow: inset 0 0 52px rgba(0, 6, 12, 0.28);
+}
+
+.spatial-basemap__scan {
+  position: absolute;
+  inset: 0;
+  opacity: 0.09;
+  background-image:
+    linear-gradient(rgba(101, 199, 231, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(101, 199, 231, 0.2) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(180deg, transparent, #000 14%, #000 86%, transparent);
+}
+
+.spatial-basemap__scan,
+.spatial-basemap__north,
+.spatial-basemap__credit {
+  pointer-events: none;
+}
+
+.spatial-basemap__north,
+.spatial-basemap__credit {
+  position: absolute;
+  z-index: 2;
+  font-family: 'Bahnschrift', 'DIN Alternate', monospace;
+}
+
+.spatial-basemap__north {
+  bottom: 26px;
+  left: 17px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--basemap-route);
+}
+
+.spatial-basemap__north b {
+  margin-top: 1px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--basemap-route);
+}
+
+.spatial-basemap__credit {
+  bottom: 7px;
+  left: 17px;
+  font-size: 8px;
+  letter-spacing: 0.5px;
+  color: rgba(140, 187, 204, 0.42);
+}
+
+.spatial-basemap__controls {
+  position: absolute;
+  top: 64px;
+  right: 18px;
+  z-index: 8;
+  display: grid;
+  grid-template-columns: 31px 42px 31px;
+  gap: 4px;
+  align-items: center;
+  padding: 4px;
+  border: 1px solid var(--basemap-edge);
+  border-radius: 5px;
+  background: rgba(5, 18, 30, 0.86);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.spatial-basemap__controls button {
+  height: 28px;
+  padding: 0;
+  font-family: 'Bahnschrift', 'DIN Alternate', monospace;
+  font-size: 17px;
+  line-height: 1;
+  color: #dff8ff;
+  cursor: pointer;
+  border: 1px solid rgba(111, 193, 226, 0.2);
+  border-radius: 3px;
+  background: rgba(20, 52, 70, 0.64);
+}
+
+.spatial-basemap__controls button:disabled {
+  color: rgba(132, 171, 187, 0.28);
+  cursor: not-allowed;
+  border-color: rgba(111, 193, 226, 0.08);
+  background: rgba(9, 29, 42, 0.34);
+}
+
+.spatial-basemap__controls button:not(:disabled):hover,
+.spatial-basemap__controls button:focus-visible {
+  color: #fff;
+  border-color: var(--basemap-route);
+  background: rgba(36, 91, 117, 0.72);
+  outline: none;
+}
+
+.spatial-basemap__controls span {
+  text-align: center;
+  font-family: 'Bahnschrift', 'DIN Alternate', monospace;
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  color: var(--basemap-route);
+}
+
+.spatial-basemap__controls .is-reset {
+  grid-column: 1 / -1;
+  height: 22px;
+  font-family: 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: rgba(178, 217, 231, 0.72);
+  border-color: rgba(111, 193, 226, 0.12);
+  background: transparent;
+}
+
+.spatial-route {
+  --route-color: rgba(91, 203, 232, 0.48);
+  --route-active: rgba(255, 98, 113, 0.92);
+  position: absolute;
+  z-index: 2;
+  height: 1px;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--route-color) 0 6px, transparent 6px 13px);
+  background-size: 26px 1px;
+  transform-origin: 0 50%;
+  animation: spatialRouteFlow 1.8s linear infinite;
+}
+
+.spatial-route--steam {
+  --route-color: rgba(255, 173, 95, 0.48);
+}
+
+.spatial-route--lng {
+  --route-color: rgba(104, 207, 249, 0.48);
+}
+
+.spatial-route.is-active {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--route-active) 0 7px, transparent 7px 13px);
+  box-shadow: 0 0 8px var(--route-active);
+}
+
+@keyframes spatialRouteFlow {
+  to {
+    background-position: 26px 0;
+  }
+}
+
+.spatial-node__label,
+.network-spatial-node__label {
+  translate: var(--label-x, 0px) var(--label-y, 0px);
+}
+
+.spatial-map__caption,
+.spatial-map__legend,
+.network-spatial-map__caption,
+.network-spatial-map__legend,
+.network-spatial-map__foot {
+  z-index: 5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spatial-route {
+    animation: none;
+  }
+}
+
+
+
+
+
+
+

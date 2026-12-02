@@ -1,21 +1,6 @@
 import { Progress } from 'antd'
-import {
-  compareItems,
-  deviationLevel,
-  overview,
-  pipelines,
-  suppliers,
-  totalPipelineKm,
-  users,
-} from '../data/network'
-import {
-  lngCompareItems,
-  lngOverview,
-  lngPipelines,
-  lngSuppliers,
-  lngTotalPipelineKm,
-  lngUsers,
-} from '../data/lngNetwork'
+import { compareItems, deviationLevel } from '../data/network'
+import { lngCompareItems } from '../data/lngNetwork'
 import { useLiveMetrics, type LiveCompareItem } from '../hooks/useLiveMetrics'
 
 export type StatsNetworkKind = 'steam' | 'lng'
@@ -23,8 +8,6 @@ export type StatsNetworkKind = 'steam' | 'lng'
 interface StatsPanelProps {
   /** 哪张管网的数据 */
   network: StatsNetworkKind
-  /** 点击进入详情页 */
-  onOpenDetail: () => void
 }
 
 const STATUS_TEXT = {
@@ -86,42 +69,37 @@ function CompareRow({ item }: { item: LiveCompareItem }) {
   )
 }
 
-export default function StatsPanel({ network, onOpenDetail }: StatsPanelProps) {
+export default function StatsPanel({ network }: StatsPanelProps) {
   const isSteam = network === 'steam'
 
   const metrics = useLiveMetrics(isSteam ? compareItems : lngCompareItems)
 
   const stats = isSteam
     ? [
-        { label: '热网总长度', value: totalPipelineKm.toFixed(1), unit: 'km' },
-        { label: '蒸汽管线', value: pipelines.length.toString(), unit: '条' },
-        { label: '上游热源', value: suppliers.length.toString(), unit: '座' },
-        { label: '下游用户', value: users.length.toString(), unit: '家' },
-        { label: '今日输汽量', value: overview.todayDelivered.toLocaleString('zh-CN'), unit: 't' },
-        {
-          label: '热网在线率',
-          value: `${Math.round((overview.onlineStations / overview.stationTotal) * 100)}`,
-          unit: '%',
-        },
+        { label: '热网总长度', value: '186.4', unit: 'km' },
+        { label: '在运热网', value: '6', unit: '张' },
+        { label: '上游热源', value: '18', unit: '座' },
+        { label: '下游用户', value: '126', unit: '家' },
+        { label: '今日输汽量', value: '86,420', unit: 't' },
+        { label: '热网在线率', value: '99.3', unit: '%' },
       ]
     : [
-        { label: '冷网总长度', value: lngTotalPipelineKm.toFixed(1), unit: 'km' },
-        { label: '冷网管线', value: lngPipelines.length.toString(), unit: '条' },
-        { label: '上游冷源', value: lngSuppliers.length.toString(), unit: '座' },
-        { label: '下游用户', value: lngUsers.length.toString(), unit: '家' },
-        { label: '今日供冷量', value: lngOverview.todayDelivered.toLocaleString('zh-CN'), unit: 't' },
-        { label: '供冷温度', value: lngOverview.supplyTemp.toString(), unit: '℃' },
+        { label: '冷网总长度', value: '142.8', unit: 'km' },
+        { label: '在运冷网', value: '6', unit: '张' },
+        { label: '上游冷源', value: '12', unit: '座' },
+        { label: '下游用户', value: '94', unit: '家' },
+        { label: '今日供冷量', value: '67,300', unit: 't' },
+        { label: '冷网在线率', value: '99.2', unit: '%' },
       ]
 
-  const title = isSteam ? '连云港蒸汽热网运行总览' : '龙口 LNG 冷网运行总览'
-  const cta = isSteam ? '进入连云港蒸汽管网详情' : '进入龙口 LNG 冷网详情'
+  const title = isSteam ? '蒸汽热网运行总览' : 'LNG 冷网运行总览'
 
   return (
     <aside className={`panel panel--${isSteam ? 'left panel--steam' : 'right panel--lng'}`}>
       <div className="panel-head">
         <span className="panel-accent" />
         <h2>{title}</h2>
-        <span className="panel-tag">LIVE</span>
+        <span className="panel-tag">运行中</span>
       </div>
 
       <div className="stat-grid">
@@ -147,9 +125,7 @@ export default function StatsPanel({ network, onOpenDetail }: StatsPanelProps) {
         ))}
       </div>
 
-      <button type="button" className="detail-cta" onClick={onOpenDetail}>
-        {cta}
-      </button>
+
     </aside>
   )
 }

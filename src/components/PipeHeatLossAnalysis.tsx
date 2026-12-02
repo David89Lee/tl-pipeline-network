@@ -69,7 +69,7 @@ export default function PipeHeatLossAnalysis() {
 
   const renderContent = () => (
     // 关键：让内容区使用列布局并允许子元素撑满剩余高度
-    <div style={{ flex: 1, display: 'flex', flexDirection: 'column', marginTop: '14px' }}>
+    <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', marginTop: '14px' }}>
       {/* <div
         style={{ color: '#6ce0ff', fontSize: '12px', marginBottom: '8px', fontWeight: 'bold' }}
       >
@@ -80,7 +80,7 @@ export default function PipeHeatLossAnalysis() {
       <div
         style={{
           flex: 1,
-          minHeight: '20vh',
+          minHeight: 0,
           overflowY: 'auto',
           borderRadius: '6px',
           background: 'rgba(108,224,255,0.05)',
@@ -95,7 +95,7 @@ export default function PipeHeatLossAnalysis() {
                 top: 0,
                 zIndex: 1,
                 display: 'grid',
-                gridTemplateColumns: '1fr 2fr 2fr 2fr',
+                gridTemplateColumns: 'minmax(92px, 1.2fr) repeat(3, minmax(0, 2fr))',
                 gap: '6px',
                 padding: '8px 12px',
                 background:
@@ -106,11 +106,11 @@ export default function PipeHeatLossAnalysis() {
                 borderTopRightRadius: '6px',
               }}
             >
-              <div style={{ color: '#6ce0ff', fontSize: '10px', fontWeight: 'bold' }}>管段</div>
+              <div style={{ color: '#6ce0ff', fontSize: '11px', fontWeight: 'bold' }}>管段</div>
               <div
                 style={{
                   color: '#6ce0ff',
-                  fontSize: '10px',
+                  fontSize: '11px',
                   fontWeight: 'bold',
                   textAlign: 'center',
                 }}
@@ -120,7 +120,7 @@ export default function PipeHeatLossAnalysis() {
               <div
                 style={{
                   color: '#6ce0ff',
-                  fontSize: '10px',
+                  fontSize: '11px',
                   fontWeight: 'bold',
                   textAlign: 'center',
                 }}
@@ -130,7 +130,7 @@ export default function PipeHeatLossAnalysis() {
               <div
                 style={{
                   color: '#6ce0ff',
-                  fontSize: '10px',
+                  fontSize: '11px',
                   fontWeight: 'bold',
                   textAlign: 'center',
                 }}
@@ -145,7 +145,7 @@ export default function PipeHeatLossAnalysis() {
                 key={index}
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: '1fr 2fr 2fr 2fr',
+                  gridTemplateColumns: 'minmax(92px, 1.2fr) repeat(3, minmax(0, 2fr))',
                   gap: '8px',
                   padding: '10px 12px',
                   backgroundColor: index % 2 === 0 ? 'rgba(108,224,255,0.05)' : 'transparent',
@@ -155,7 +155,7 @@ export default function PipeHeatLossAnalysis() {
                 <div
                   style={{
                     color: '#fff',
-                    fontSize: '10px',
+                    fontSize: '11px',
                     whiteSpace: 'nowrap',
                     overflow: 'hidden',
                     textOverflow: 'ellipsis',
@@ -169,7 +169,7 @@ export default function PipeHeatLossAnalysis() {
                       item.HeatLoss != null && item.HeatLoss > item.Standard
                         ? '#ff6666'
                         : '#ffd966',
-                    fontSize: '10px',
+                    fontSize: '11px',
                     textAlign: 'center',
                     fontWeight:
                       item.HeatLoss != null && item.HeatLoss > item.Standard ? 'bold' : 'normal',
@@ -177,10 +177,10 @@ export default function PipeHeatLossAnalysis() {
                 >
                   {item.HeatLoss?.toFixed(1)}
                 </div>
-                <div style={{ color: '#6ce0ff', fontSize: '10px', textAlign: 'center' }}>
+                <div style={{ color: '#6ce0ff', fontSize: '11px', textAlign: 'center' }}>
                   {item.Standard?.toFixed(1)}
                 </div>
-                <div style={{ color: '#ffd966', fontSize: '10px', textAlign: 'center' }}>
+                <div style={{ color: '#ffd966', fontSize: '11px', textAlign: 'center' }}>
                   {item.TotalHeat?.toFixed(1)}
                 </div>
               </div>
